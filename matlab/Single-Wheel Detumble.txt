@@ -1,0 +1,123 @@
+function g=game()
+% SINGLE-WHEEL DETUMBLE
+g.init=@initState;g.update=@updateState;g.render=@renderFrame;
+end
+function S=initState(ax)
+pal=reshape(sscanf('1a120f0d0a0accbda3857566523021b8753d2b2624dba84cf5e8ccf2e0b2806e5c263b40616638a88047ccbda3e07533ffb83894c25cffffff','%2x'),3,[])'/255;
+P=@(i)pal(i,:);S.P=P;k=P(2);N={'EdgeC','none'};S.bt=Inf;S.k=5;
+set(ax,'NextPlot','add','Visible','off','Color',P(1),'XLim',[0 200],'YLim',[0 150],'ZLim',[-700 700],'DataAspectRatio',[1 1 1],'SortMethod','childorder');
+warning('off','MATLAB:hg:DiceyTransformMatrix');
+patch(ax,[0 200 200 0],[0 0 150 150],P(1),N{:});
+rng(5);a=2*pi*rand(1,90);r=12+140*sqrt(rand(1,90));s=rand(1,90)>.6;x=r.*cos(a);y=r.*sin(a);
+B=hgtransform(ax,'Matrix',makehgtform('translate',[80 80 50],'scale',[1 .9511 1]));S.Ts=hgtransform(B);
+plot(S.Ts,x(s),y(s),'.','Color',P(10),'MarkerS',7);plot(S.Ts,x(~s),y(~s),'.','Color',P(11),'MarkerS',5);
+q=linspace(0,2*pi,720);
+for r=[639.4 637.8;16 12],patch(ax,100+r(1)*cos(q),r(1)*sin(q)-615.8,P(r(2)),N{:});end
+bp={40,[15 45],.55;20,[8 22],.55;35,[15 50],.22};
+S.E=hgtransform(ax);
+for i=1:3,[Q,F]=blobs(bp{i,:});patch(S.E,'Faces',F,'Verti',Q,'FaceC',P(12+i),N{:},'FaceA',1-.2*(i>2));end
+T=hgtransform(ax);S.T=T;
+bx=@(x1,x2,y1,y2,z1,z2,c)prism(T,[x1 x2 x2 x1],[y1 y1 y2 y2],z1,z2,P(c),k);
+fl=@(x,y,z,c)patch(T,x,y,z+0*x,P(c),'EdgeC',k,'LineW',.75);
+ln=@(x,y,z,c,w)line(T,x,y,z+0*x,'Color',P(c),'LineW',w);
+wing=@(s){ln(s*[7 12],[0 0],0,4,2.5),bx(s*12,s*22,-4.5,4.5,-.6,.6,5),ln(s*[14.5 17 19.5]+[0;0],[-4.5;4.5]+[0 0 0],.65,6,.75),ln(s*[12 22],[0 0],.65,6,.75)};
+th=linspace(0,pi,13);prism(T,6.5*cos(th),6+3.5*sin(th),-3,3,P(9),k);fl(1.2*cos(2*th),7.5+1.2*sin(2*th),3.05,4);
+wing(-1);wing(1);
+bx(-7,7,-5.5,6,-5,5,3);bx(-7,7,-8,-5.5,-5,5,4);fl([-5.5 5.5 5.5 -5.5],[-6.5 -6.5 4.5 4.5],5.05,8);
+bx(-3,3,-13,-8,-3,3,7);ln([-3.03 3.03;-3.03 3.03]',[-10 -11.8;-10 -11.8],3.03,9,1);
+c=linspace(0,2*pi,30);patch(T,2.2*cos(c),-13.05+0*c,2.2*sin(c),P(1),'EdgeC',P(9),'LineW',1);
+S.Tw=hgtransform(T);
+patch(S.Tw,3.2*cos(c),3.2*sin(c),0*c,P(7),'EdgeC',P(6),'LineW',1);
+line(S.Tw,[-2.8 2.8],[0 0],[0 0],'Color',P(9),'LineW',2);
+z=5.3+zeros(1,40);S.hA=line(T,z,z,z,'LineW',3);S.hP=patch(T,z(1:3),z(1:3),z(1:3),P(9),N{:});
+H={'left','center','right'};V={'top','middle','bottom'};
+tx=@(x,y,s,c,f,a)text(ax,x,y,s,'Color',P(c),'FontN','Courier','FontSi',f,'FontW','bold','Horiz',H{a(1)},'Vert',V{a(2)});
+nm='SINGLE-WHEEL DETUMBLE';tx(100.6,144.4,nm,16,18,[2 2]);tx(100,145,nm,19,18,[2 2]);
+S.hH=tx(3,137,'',9,10,[1 1]);
+tx(166,137.5,'BODY + WHEEL = TOTAL H',9,9,[2 1]);
+plot(ax,[136 196],[97 97],'Color',P(11));plot(ax,[136 196 NaN 136 196],[130 130 NaN 64 64],':','Color',P(11));
+cl=[17 6 18];S.hG=plot(ax,NaN(2,3),NaN(2,3),'LineW',1.5);set(S.hG,{'Color'},num2cell(pal(cl,:),2));
+for i=1:3,S.hGt(i)=tx(196,67.5-4.5*i,'',cl(i),9,[3 1]);end
+S.hB=tx(100,2,'',17,12,[2 3]);
+S.hLo=patch(ax,[70 130 130 70],[12 12 16 16],P(1),'EdgeC',P(9));S.hLb=patch(ax,[0 0 0 0],[12 12 16 16],P(18),N{:});
+S.hLt=tx(100,17,'',18,9,[2 3]);
+S.hM=tx(100,82,'',9,13,[2 2]);
+set(S.hM,'Back',P(1),'EdgeC',P(9),'Margin',5,'LineW',2);
+S.f=ancestor(ax,'figure');setappdata(S.f,'up',0);
+u=@(s,~)setappdata(s,'up',1);set(S.f,'WindowButtonUpFcn',u,'KeyReleaseFcn',u);
+S.st=0;S=newGame(S);
+end
+function S=updateState(S,dt,p)
+if S.st>1
+S.lk=S.lk-dt;if p&&S.lk<=0,S=newGame(S);S.st=1;end
+return
+end
+if ~S.st
+S.be=S.be+S.w*dt*5;S.st=+p;return
+end
+if p&&~S.on,[S.on,S.d]=deal(1,S.nx);setappdata(S.f,'up',0);
+elseif S.on&&getappdata(S.f,'up'),[S.on,S.nx]=deal(0,-S.nx);end
+tq=S.d*S.on*.1;
+S.k=5-3.5*(abs(S.wm)<.05236);
+S.acc=S.acc+dt*S.k;n=floor(S.acc/.02);S.acc=S.acc-n*.02;
+for k=1:n
+d=(S.dq*(1+.5*sin(S.t/20))-tq)*.004;
+S.w=S.w+d;S.Wr=S.Wr+tq*6.667-d;
+S.gb=[S.gb(2:end) S.w];
+S.be=S.be+(S.w+1.0382e-3)*.02;
+S.t=S.t+.02;S.wv=S.wv+S.Wr/7500;
+if abs(S.Wr)>=200*pi,[S.st,S.win,S.lk]=deal(2,0,.6);break;end
+end
+S.wm=S.gb(1)+2.618e-3*randn;
+S.hd=(S.hd+dt)*(S.st==1&&~S.on&&abs(S.w)<8.727e-3);
+if S.hd>=2,[S.st,S.win,S.bt]=deal(2,1,min(S.bt,S.t));end
+if ~(S.G(1,end)>S.t-.4),S.G=[S.G(:,2:end) [S.t;S.wm;S.Wr]];end
+S.on=S.on*(S.st<2);
+end
+function renderFrame(~,S)
+P=S.P;nt=1.0382e-3*S.t;
+S.Ts.Matrix=makehgtform('zrotate',nt);
+S.E.Matrix=makehgtform('translate',[100 -615.8 0],'xrotate',pi/10,'zrotate',nt,'scale',637.8);
+S.T.Matrix=makehgtform('translate',[80 80 50],'scale',[1 .9511 1],'zrotate',S.be+pi/2,'xrotate',-pi/10,'scale',2.4);
+S.Tw.Matrix=makehgtform('translate',[0 -1 5.1],'zrotate',S.wv);
+x=196-S.t+S.G(1,:);x(x<136)=NaN;b=5*S.G(2,:);w=3e-3*sum(S.G(2:3,:));
+set(S.hG,'XData',x);set(S.hG,{'YData'},num2cell(97+33*max(-1,min(1,[b;w;b+w]/1.885)),2));
+set(S.hGt,{'String'},strsplit(sprintf('GYRO %+6.2f deg/s\nWHEEL %+6.0f rpm\nTOTAL H %+.3f Nms',S.wm*57.296,S.Wr*9.549,5*S.wm+3e-3*(S.wm+S.Wr)),'\n')');
+bs=strrep(sprintf('%.1f s',S.bt),'Inf s','--');
+f=max(0,1-S.hd/2);
+v=S.st==1;set([S.hLo S.hLb S.hLt],'Visible',v&&S.hd>0);S.hLb.XData=70+60*f*[0 1 1 0];
+S.hLt.String=sprintf('HOLD %.1f s',2*f);
+S.hH.String=sprintf('TIME   %5.1f s\nBEST   %s\nGOAL  < 0.5 deg/s\nLIMIT  6000 rpm\nTIME x%.1f',S.t,bs,S.k);
+o=S.on;n=o*S.d+~o*S.nx;c=P(17+(n>0));
+a=pi/2+pi*n*(linspace(0,1.4,40)*v-.7);x=4.4*cos(a);y=4.4*sin(a)-1;
+e=a(end);r=[cos(e) sin(e)];p=[x(end) y(end)]+[2.2*n*[-r(2) r(1)];-.9*r;.9*r];
+set(S.hA,'XData',x,'YData',y,'Visible',v,'Color',c,'LineStyle',char(58-13*o));set(S.hP,'XData',p(:,1),'YData',p(:,2),'Visible',v,'FaceC',c);
+L={'HOLD: ','ACCELERATING, RELEASE TO STOP: ','CW','CCW'};
+set(S.hB,'String',sprintf('%sWHEEL %s -> SATELLITE TURNS %s',L{1+o},L{3+(n>0)},L{4-(n>0)}),'Color',c,'Visible',v);
+L={'-','WHEEL SATURATED','DETUMBLED','TAP TO RETRY'};
+c=P(9+(7+2*S.win)*(S.st>1));
+m={{'HOLD TO SPIN THE WHEEL','STOP THE TUMBLE: UNDER 0.5 deg/s FOR 2 s','TAP TO START'},sprintf('%s IN %.1f s\nBEST %s\n%s',L{2+S.win},S.t,bs,L{4-3*(S.lk>0)})};
+set(S.hM,'String',m{1+(S.st>1)},'Visible',~v,'Color',c,'EdgeC',c);
+end
+function S=newGame(S)
+S.w=sign(rand-.5)*(10+9*rand)*pi/180;
+S.be=2*pi*rand;[S.Wr,S.t,S.on,S.acc,S.wv,S.win,S.lk,S.hd]=deal(0);[S.nx,S.d]=deal(1);
+S.G=nan(3,150);
+S.dq=sign(rand-.5)*(1.5+1.5*rand)*1e-3;
+S.gb=S.w+zeros(1,15);S.wm=S.w;
+end
+function [Q,F]=blobs(nb,sz,asp)
+m=25;th=linspace(0,2*pi,m)';
+for i=1:nb
+a=sz(1)+diff(sz)*rand;rr=1+.3*sin(3*th+6*rand)+.2*sin(5*th+6*rand);b=deg2rad(16*rand-17);
+o=deg2rad(40*rand-12)+a*rr.*cos(th)/637.8/cos(b);l=max(-.3,b+asp*a*rr.*sin(th)/637.8);
+Q((i-1)*m+(1:m),:)=[cos(l).*sin(o) cos(l).*cos(o) sin(l)];
+end
+F=reshape(1:nb*m,m,nb)';
+end
+function h=prism(T,x,y,z1,z2,c,k)
+x=x(:);y=y(:);n=numel(x);i=(1:n)';j=mod(i,n)+1;F=nan(n+2,n);
+F(1,1:n)=1:n;F(2:n+1,1:4)=[i j j+n i+n];F(n+2,1:n)=n+1:2*n;
+a=sum(x.*y(j)-x(j).*y);nx=sign(a)*(y(j)-y)./max(hypot(x(j)-x,y(j)-y),eps);
+h=patch(T,'Faces',F,'Verti',[x y z1+0*x;x y z2+0*x],'FaceVertexC',min(1,[.45*c;c.*(.6+.25*nx);c]),'FaceC','flat','EdgeC',k,'LineW',.75);
+end

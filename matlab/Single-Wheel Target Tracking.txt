@@ -1,0 +1,103 @@
+function g=game()
+% SINGLE-WHEEL TARGET TRACKING: hold = wheel motor on, release = off, direction alternates.
+% Momentum is conserved: spin the wheel one way, the satellite turns the other.
+g=struct('init',@I,'update',@U,'render',@R);
+end
+function S=I(a)
+C=reshape(double(')''&%$$kf\QKF>2,dK70.-q^<zvkysbOHB.68DF5^O:kf\sK3~d5WgBQ4+')-32,3,[])'/94;S.C=C;P=@(i)C(i,:);k=P(2);S.n=sqrt(398600/7178^3);
+set(a,'NextP','add','Vis',0,'Color',P(1),'YDir','n','XLim',[0 200],'YLim',[0 150],'ZLim',[-20 120],'DataA',[1 1 1],'Sort','c','DefaultPatchEdgeColor','none');
+patch(a,[0 200 200 0],[0 0 150 150],P(1));
+rng(5);S.sa=2*pi*rand(1,90);S.sr=12+140*sqrt(rand(1,90));S.sk=rand(1,90)>.6;
+S.S=plot(a,nan(2),nan(2),'.');set(S.S,{'Color'},{P(10);P(11)},{'MarkerS'},{7;5});
+q=linspace(0,2*pi,720);for i=[16 12;639.4 637.8],patch(a,100+i(2)*cos(q),i(2)*sin(q)-580.67,P(i(1)));end
+S.L=[B(a,50,[15 45],.55,P(13),1) B(a,25,[8 22],.55,P(14),1) B(a,45,[15 50],.22,P(15),.8)];
+S.X=plot(a,nan(2),nan(2),'LineW',2.5);set(S.X,{'Marker'},{'o';'+'},{'MarkerS'},{16;26});
+S.Bs=plot(a,0,0,'--','LineW',1.5);
+T=hgtransform(a);S.T=T;warning('off','MATLAB:hg:DiceyTransformMatrix');
+bx=@(x1,x2,y1,y2,z1,z2,c)Z(T,[x1 x2 x2 x1],[y1 y1 y2 y2],z1,z2,P(c),k);
+fl=@(x,y,z,c)patch(T,x,y,z+0*x,P(c),'EdgeC',k,'LineW',.75);
+ln=@(x,y,z,c,w)line(T,x,y,z+0*x,'Color',P(c),'LineW',w);
+t=linspace(0,pi,13);Z(T,6.5*cos(t),6+3.5*sin(t),-3,3,P(9),k);fl(1.2*cos(2*t),7.5+1.2*sin(2*t),3.05,4);
+for s=[-1 1],ln(s*[7 12],[0 0],0,4,2.5);bx(s*12,s*22,-4.5,4.5,-.6,.6,5);ln(s*[14.5 17 19.5]+[0;0],[-4.5;4.5]+[0 0 0],.65,6,.75);ln(s*[12 22],[0 0],.65,6,.75);end
+bx(-7,7,-5.5,6,-5,5,3);bx(-7,7,-8,-5.5,-5,5,4);fl([-5.5 5.5 5.5 -5.5],[-6.5 -6.5 4.5 4.5],5.05,8);
+bx(-3,3,-13,-8,-3,3,7);for r=[-10 -11.8],ln([-3.03 3.03],[r r],3.03,9,1);end
+c=linspace(0,2*pi,30);patch(T,2.2*cos(c),c*0-13.05,2.2*sin(c),P(1),'EdgeC',P(9),'LineW',1);
+S.Tw=hgtransform(T);patch(S.Tw,3.2*cos(c),3.2*sin(c),0*c,P(7),'EdgeC',P(6),'LineW',1);line(S.Tw,[-2.8 2.8],[0 0],[0 0],'Color',P(9),'LineW',2);
+S.A=plot(a,0,0,'LineW',2.5);S.P=patch(a,0,0,P(9));
+tx=@(x,y,s,c,f,h,v)text(a,x,y,s,'Color',P(c),'FontN','Courier','FontSi',f,'FontW','b','Hor',h,'Ver',v);
+s='SINGLE-WHEEL TARGET TRACKING';tx(100.6,144.4,s,16,18,'c','m');set(tx(100,145,s,9,18,'c','m'),'Color','w');
+S.H=tx(3,137,'',9,10,'l','t');
+tx(171,137.5,'BODY + WHEEL = TOTAL H',9,8,'c','t');
+plot(a,[146 196],[122 122],'Color',P(11));plot(a,[146 196 NaN 146 196],[132 132 NaN 112 112],':','Color',P(11));
+c=[3 6 18];for i=1:3,S.G(i)=plot(a,0,0,'Color',P(c(i)),'LineW',1.5);S.Gt(i)=tx(196,114.5-3.5*i,'',c(i),8,'r','t');end
+S.B=tx(100,2,'',17,12,'c','bo');
+x=[70 130 130 70];y=[12 12 16 16];S.Lo=patch(a,x,y,P(1),'EdgeC',P(9),'LineW',1);S.Lb=patch(a,x,y,P(18));
+S.Lt=tx(100,17,'',18,9,'c','bo');
+S.M=tx(100,46,sprintf('HOLD TO SPIN THE WHEEL\nPOINT AT THE STATION FOR 3 s\nTAP TO START'),9,13,'c','m');
+set(S.M,'Back',P(1),'EdgeC',P(9),'Marg',5,'LineW',2);
+S.f=ancestor(a,'figure');u=@(s,~)setappdata(s,'up',1);
+set(S.f,'WindowButtonU',u,'KeyR',u);
+S.st=0;S=N(S);
+end
+function S=U(S,dt,p)
+if S.st~=1
+    if p,if S.st,S=N(S);end,S.st=1;end
+    return
+end
+if p&&~S.on,S.on=1;S.d=S.nx;setappdata(S.f,'up',0);
+elseif S.on&&getappdata(S.f,'up'),S.on=0;S.nx=-S.nx;end
+q=S.d*S.on;a=S.al;
+S.acc=S.acc+dt*200;n=floor(S.acc);S.acc=S.acc-n;
+for k=1:n
+    S.w=S.w-q/2e3;S.Wr=S.Wr+q*1.66717;S.be=S.be+(S.w+S.n)/20;S.t=S.t+.05;S.wv=S.wv+S.Wr/3e3;
+    c=S.L0-S.n*S.t<-.166;S.L0=S.L0+.332*c;S=G(S);S.lk=(S.lk*~c+.05)*(abs(S.er)<pi/60);
+    if abs(S.Wr)>=200*pi||S.lk>=30,S.st=2;S.on=0;S.win=S.lk>=30;break;end
+end
+if n,S.ar=(mod(S.al-a+pi,2*pi)-pi)/n/.05;end
+if ~(S.Y(1,end)>S.t-.6),S.Y=[S.Y(:,2:end) [S.t;S.w;S.Wr]];end
+end
+function R(~,S)
+C=S.C;v=cosd(18);n=S.n*S.t;
+a=S.sa+n;x=100+S.sr.*cos(a);y=102+S.sr.*sin(a)*v;
+set(S.S,{'XData'},{x(S.sk);x(~S.sk)},{'YData'},{y(S.sk);y(~S.sk)});
+for h=S.L,Q=h.UserData;h.Vertices=[100+637.8*cos(Q(:,2)).*sin(Q(:,1)-n),637.8*(cos(Q(:,2)).*cos(Q(:,1)-n)*v-sin(Q(:,2))*.309)-580.67];end
+set(S.X,'XData',100+S.p(1)/10,'YData',102+S.p(2)/10*v,'Color',C(17,:),'Vis',S.el>0);
+u=[cos(S.be) sin(S.be)];b=717.8*u(2);D=b^2-108448;L=-b-sqrt(D);if ~(D>0&&L>0),L=160;end
+set(S.Bs,'XData',100+[18.9 L]*u(1),'YData',102+[18.9 L]*u(2)*v,'Color',C(9+9*(abs(S.er)<pi/60),:));
+S.T.Matrix=makehgtform('translate',[100 102 50],'scale',[1 v 1],'zrotate',S.be+pi/2,'xrotate',-pi/10,'scale',1.35);
+S.Tw.Matrix=makehgtform('translate',[0 -1 5.1],'zrotate',S.wv);
+H=S.Y;x=196-(S.t-H(1,:))/1.8;x(x<146)=NaN;b=5*H(2,:);w=1.5e-3*(H(2,:)+H(3,:));y=122+10*max(-1,min(1,[b;w;b+w]/.3/pi));
+set(S.G,{'XData'},{x;x;x},{'YData'},num2cell(y,2));
+set(S.Gt,{'Str'},{sprintf('BODY %+6.2f deg/s',rad2deg(S.w));sprintf('WHEEL %+6.0f rpm',S.Wr*30/pi);sprintf('TOTAL H %+.3f Nms',5*S.w+1.5e-3*(S.w+S.Wr))});
+S.H.String=sprintf('ERR  %6.1f deg\nRATE %6.2f deg/s\nTGT  %6.2f deg/s\nWHEEL %5.0f rpm\nELEV %6.1f deg\nTIME x10',rad2deg(S.er),rad2deg(S.w+S.n),rad2deg(S.ar),S.Wr*30/pi,S.el);
+f=max(0,1-S.lk/30);set([S.Lo S.Lb S.Lt],'Vis',S.st==1&&S.lk>0);S.Lb.XData=70+60*f*[0 1 1 0];S.Lt.String=sprintf('HOLD %.1f s',3*f);
+d=S.on*S.d+~S.on*S.nx;c=C(17+(d>0),:);s=1.2*pi*d*(S.st==1);
+a=pi/2-.6*pi*d+linspace(0,s,40);x=100+8*cos(a);y=102+8*sin(a)*v;e=a(end);
+t=sign(s)*[-sin(e) cos(e)*v];r=[cos(e) sin(e)*v];p=[x(end) y(end)]+8*[.4*t/norm(t);.2*r/norm(r);-.2*r/norm(r)];
+set(S.A,'XData',x,'YData',y,'Color',c,'LineS',char(58-13*S.on));set(S.P,'XData',p(:,1),'YData',p(:,2),'FaceC',c);set([S.A S.P],'Vis',abs(s)>.05);
+w={'CW','CCW','HOLD: ','ACCELERATING, RELEASE TO STOP: ','WHEEL SATURATED','TARGET LOCKED'};set(S.B,'Str',[w{3+S.on} 'WHEEL ' w{1+(d>0)} ' -> SATELLITE TURNS ' w{2-(d>0)}],'Color',c,'Vis',S.st==1);
+if S.st>1,S.M.String=sprintf('%s IN %.1f s\nTAP TO RETRY',w{5+S.win},S.t);end
+c=C(9+(S.st>1)*(7+2*S.win),:);set(S.M,'Vis',S.st~=1,'Color',c,'EdgeC',c);
+end
+function S=N(S)
+for f={'t','be','w','Wr','on','acc','wv','lk','ar','win','nx','d','L0','Y';0,0,0,0,0,0,0,0,0,0,1,1,pi/22.5,nan(3,150)},S.(f{1})=f{2};end
+S=G(S);S.be=S.al+(2*(rand>.5)-1)*(60+90*rand)*pi/180;S=G(S);
+end
+function S=G(S)
+L=S.L0-S.n*S.t;p=[6378*sin(L);6378*cos(L)-7178];S.p=p;S.al=atan2(p(2),p(1));
+S.el=90-acosd(-[sin(L) cos(L)]*p/norm(p));S.er=mod(S.be-S.al+pi,2*pi)-pi;
+end
+function h=B(a,m,z,s,c,o)
+t=linspace(0,2*pi,25)';Q=[];
+for i=1:m
+    r=z(1)+diff(z)*rand;r=r*(1+.3*sin(3*t+6*rand)+.2*sin(5*t+6*rand));b=deg2rad(24*rand-17);
+    Q=[Q;deg2rad(66*rand-12)+r.*cos(t)/637.8/cos(b),max(-.3,b+s*r.*sin(t)/637.8)];
+end
+h=patch(a,'Faces',reshape(1:m*25,25,m)','Verti',Q*0,'FaceC',c,'FaceA',o,'User',Q);
+end
+function Z(T,x,y,z1,z2,c,k)
+x=x(:);y=y(:);n=numel(x);i=(1:n)';j=mod(i,n)+1;F=nan(n+2,n);
+F(1,:)=i;F(2:n+1,1:4)=[i j j+n i+n];F(n+2,:)=i+n;
+a=sum(x.*y(j)-x(j).*y);g=sign(a)*(y(j)-y)./max(hypot(x(j)-x,y(j)-y),eps);
+patch(T,'Faces',F,'Verti',[x y z1+0*x;x y z2+0*x],'FaceVertexC',min(1,[.45*c;c.*(.6+.25*g);c]),'FaceC','flat','EdgeC',k,'LineW',.75);
+end
