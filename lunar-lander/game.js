@@ -13,6 +13,7 @@ import { fitCanvas, makeView } from '../common/canvas.js';
 import { getBest, submitBest } from '../common/storage.js';
 import { MatlabTwister } from '../common/random.js';
 import { mround, mod, sprintf } from '../common/matlab.js';
+import { drawText } from '../common/text.js';
 import { PARAMS as P, initialState, step, outcome, telemetry } from './physics.js';
 
 // ---------------------------------------------------------------- canvas & palette
@@ -246,36 +247,10 @@ function update(dt) {
 }
 
 // ---------------------------------------------------------------- render (renderFrame)
-// MATLAB font sizes are in points relative to the figure; FONT maps a point
-// size to world pixels so the HUD fits above the fuel gauge as in the original.
-const FONT = 0.25;
-const MIN_FONT_PX = 8;
-
-function textBlock(view, lines, x, y, pt, { align = 'left', valign = 'top', color, box } = {}) {
-  const px = Math.max(MIN_FONT_PX, pt * FONT * view.scale);
-  ctx.font = `bold ${px}px "Courier New", Courier, monospace`;
-  const lh = px * 1.15;
-  const widths = lines.map((l) => ctx.measureText(l).width);
-  const tw = Math.max(...widths);
-  const th = lh * lines.length;
-  let [sx, sy] = view.toScreen(x, y);
-  if (align === 'center') sx -= tw / 2;
-  if (valign === 'middle') sy -= th / 2;
-  if (box) {
-    const m = px * 0.5;
-    ctx.fillStyle = box.bg;
-    ctx.fillRect(sx - m, sy - m, tw + 2 * m, th + 2 * m);
-    ctx.lineWidth = Math.max(1, px * 0.12);
-    ctx.strokeStyle = box.edge;
-    ctx.strokeRect(sx - m, sy - m, tw + 2 * m, th + 2 * m);
-  }
-  ctx.fillStyle = color;
-  ctx.textBaseline = 'top';
-  lines.forEach((l, i) => {
-    const lx = align === 'center' ? sx + (tw - widths[i]) / 2 : sx;
-    ctx.fillText(l, lx, sy + i * lh + px * 0.08);
-  });
-}
+// MATLAB font sizes are in points relative to the figure; PT maps a point to
+// world pixels so the HUD fits above the fuel gauge as in the original.
+const PT = 0.25;
+const text = (view, str, x, y, o) => drawText(ctx, view, str, x, y, { pt: PT, ...o });
 
 function render() {
   const view = makeView(size, { x0: 0.5, x1: W + 0.5, y0: 0.5, y1: H + 0.5 }, false);
@@ -291,7 +266,9 @@ function render() {
   // Title: dim-purple halo (4 offset copies) under a bright neon core
   for (const [dx, dy] of [[-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4], [0.4, 0.4], [0, 0]]) {
     const halo = dx !== 0 || dy !== 0;
-    textBlock(view, ['LUNARLANDER'], 80 + dx, 1.5 + dy, 18, { align: 'center', color: halo ? TITLE_HALO : TITLE_CORE });
+    text(view, 'LUNARLANDER', 80 + dx, 1.5 + dy, {
+      size: 18, align: 'center', valign: 'top', color: halo ? TITLE_HALO : TITLE_CORE,
+    });
   }
 
   // HUD: rocket equation + burn-now cue
@@ -300,10 +277,12 @@ function render() {
   const hud = sprintf('ALT %6.1f m\nV/S %6.1f m/s\nFUEL%6.1f kg\ndV  %6.1f m/s\nT/W %6.2f\nENG %s',
     ph.y, ph.v, ph.F, tl.dV, tl.tw, ph.eng ? 'ON' : 'OFF');
   const burn = S.st === 1 && tl.burnNow; // red = burn now
-  textBlock(view, hud.split('\n'), 4, 4, 10, { color: css(burn ? HUD_RED : HUD_COLOR) });
+  text(view, hud, 4, 4, { size: 10, valign: 'top', color: css(burn ? HUD_RED : HUD_COLOR) });
 
-  if (S.txt) {
-    textBlock(view, S.txt.split('\n'), 80, 62, 13, { align: 'center', valign: 'middle', color: MSG.fg, box: MSG });
+  if (S.txt) { // msg: 13 pt, Margin 6, LineWidth 1.5
+    text(view, S.txt, 80, 62, {
+      size: 13, align: 'center', color: MSG.fg, bg: MSG.bg, edge: MSG.edge, margin: 6, edgeWidth: 1.5,
+    });
   }
 }
 
