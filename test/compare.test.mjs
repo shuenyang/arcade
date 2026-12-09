@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import * as lander from '../lunar-lander/physics.js';
+import * as orbital from '../orbital-rendezvous/physics.js';
 
 const RTOL = 1e-9;
 const ATOL = 1e-9;
@@ -65,6 +66,29 @@ const GAMES = [
           row: r,
           cont: { y: [s.y, r.y], v: [s.v, r.v], F: [s.F, r.F], T: [s.T, r.T], acc: [s.acc, r.acc] },
           disc: { eng: [Number(s.eng), r.eng], st: [s.done ? 2 : 1, r.st] },
+        };
+      }
+    },
+  },
+  {
+    // RK4 dynamics use only + - * / sqrt and pow(r,3); sqrt is correctly
+    // rounded everywhere, pow and MATLAB's BLAS norm can differ by ~1 ulp.
+    // Kepler-orbit errors grow ~linearly (along-track), so ~6e4 steps stay
+    // around 1e-12, well inside 1e-9.
+    prefix: 'orbital-rendezvous',
+    script: 'matlab/log_trajectory_orbital_rendezvous.m',
+    *replay(rows) {
+      const P = orbital.PARAMS;
+      let s = orbital.initialState({ ph0: rows[0].ph0 });
+      for (const r of rows) {
+        if (r.frame > 0) s = orbital.step(s, { pressed: r.input === 1 }, P.dt);
+        yield {
+          row: r,
+          cont: {
+            x: [s.s[0], r.x], y: [s.s[1], r.y], vx: [s.s[2], r.vx], vy: [s.s[3], r.vy],
+            tc: [s.t, r.tc], dvU: [s.dvU, r.dvU], acc: [s.acc, r.acc], dR: [s.dR, r.dR], dV: [s.dV, r.dV],
+          },
+          disc: { on: [s.on, r.on], d: [s.d, r.d], nx: [s.nx, r.nx], u: [s.u, r.u], st: [s.done ? 2 : 1, r.st] },
         };
       }
     },

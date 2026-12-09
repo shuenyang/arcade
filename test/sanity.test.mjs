@@ -75,3 +75,84 @@ test('lander: no taps -> crash; scripted suicide burn -> perfect landing', () =>
   assert.equal(good.rating, '* PERFECT TOUCHDOWN *');
   assert.ok(good.score > 2000);
 });
+
+// ---------------------------------------------------------------- orbital rendezvous
+import * as orbital from '../orbital-rendezvous/physics.js';
+
+const ORB_PH0 = orbital.PARAMS.c0 + (Math.PI / 180) * 40;
+function orbitalRun(taps, maxFrames = 10000) {
+  const P = orbital.PARAMS;
+  let s = orbital.initialState({ ph0: ORB_PH0 });
+  let k = 0;
+  while (!s.done && k < maxFrames) {
+    k++;
+    s = orbital.step(s, { pressed: taps.includes(k) }, P.dt);
+  }
+  return { s, k };
+}
+
+test('orbital: coasting conserves energy and angular momentum (RK4, h = 2e-3)', () => {
+  const P = orbital.PARAMS;
+  let s = orbital.initialState({ ph0: ORB_PH0 });
+  const inv = (st) => {
+    const [x, y, vx, vy] = st.s;
+    return { E: (vx * vx + vy * vy) / 2 - 1 / Math.hypot(x, y), H: x * vy - y * vx };
+  };
+  const a = inv(s);
+  for (let i = 0; i < 240; i++) s = orbital.step(s, { pressed: false }, P.dt); // ~1 orbit
+  const b = inv(s);
+  assert.ok(Math.abs(b.E - a.E) < 1e-12, `dE ${b.E - a.E}`);
+  assert.ok(Math.abs(b.H - a.H) < 1e-12, `dH ${b.H - a.H}`);
+  // Circular target orbit: the chaser stays at r = 1 and keeps its 40 deg lag
+  assert.ok(Math.abs(Math.hypot(s.s[0], s.s[1]) - 1) < 1e-12);
+  assert.ok(Math.abs(orbital.elements(s).lead - 40) < 1e-9);
+});
+
+test('orbital: delta-v used = aT x canonical burn time', () => {
+  const P = orbital.PARAMS;
+  let s = orbital.initialState({ ph0: ORB_PH0 });
+  s = orbital.step(s, { pressed: true }, P.dt);
+  const t0 = s.t - (s.dvU / P.aT); // burn started at the beginning of this frame
+  for (let i = 0; i < 9; i++) s = orbital.step(s, { pressed: false }, P.dt);
+  const tb = s.t - t0; // burn time; the cut frame below coasts
+  s = orbital.step(s, { pressed: true }, P.dt); // cut
+  assert.equal(s.on, 0);
+  assert.equal(s.nx, 1); // next burn is prograde
+  assert.ok(Math.abs(s.dvU - P.aT * tb) < 1e-12, `dvU ${s.dvU} vs ${P.aT * tb}`);
+  // retro burn lowers the orbit: semi-major axis < 1, positive phase gain
+  assert.ok(orbital.elements(s).sma < 1 && orbital.elements(s).gain > 0);
+});
+
+test('orbital: scripted phasing reaches the docking gate', () => {
+  const { s } = orbitalRun([30, 50, 1228, 1246]);
+  assert.equal(s.res, orbital.RESULT.win);
+  assert.ok(s.dR < orbital.PARAMS.gR && s.dV < orbital.PARAMS.gV);
+});
+
+test('orbital: budget auto-cut, then a tap with an empty budget only flips direction', () => {
+  const P = orbital.PARAMS;
+  let s = orbital.initialState({ ph0: ORB_PH0 });
+  let k = 0;
+  let cutFrame = null;
+  while (k < 257) {
+    k++;
+    const was = s.on;
+    s = orbital.step(s, { pressed: k === 30 }, P.dt);
+    if (was && !s.on && cutFrame === null) cutFrame = k;
+  }
+  assert.ok(cutFrame !== null, 'auto-cut happened');
+  assert.ok(s.dvU >= P.DVb && s.nx === 1);
+  const before = s.dvU;
+  s = orbital.step(s, { pressed: true }, P.dt);
+  assert.equal(s.on, 0);
+  assert.equal(s.nx, -1);
+  assert.equal(s.dvU, before);
+  const end = orbitalRun([30, 258]).s;
+  assert.equal(end.res, orbital.RESULT.burn);
+});
+
+test('orbital: no input -> out of time after 20 orbits', () => {
+  const { s } = orbitalRun([]);
+  assert.equal(s.res, orbital.RESULT.time);
+  assert.ok(s.t > orbital.PARAMS.Tlim);
+});
