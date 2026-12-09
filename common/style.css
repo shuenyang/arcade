@@ -1,11 +1,28 @@
+/* ==========================================================================
+   One-Button Space Arcade: "Engineering Desk" brand (matches shuenyang.github.io)
+   Order: tokens -> base -> layout -> components -> responsive / motion
+   Game canvases keep the look of the MATLAB originals; only the page around
+   them follows the brand.
+   ========================================================================== */
+
+/* ---- 1. tokens ------------------------------------------------------------ */
 :root {
-  --bg: #0b0a12;
-  --fg: #e6e4f0;
-  --dim: #9a96ad;
-  --accent: #c58aff;
-  color-scheme: dark;
+  --navy: #172a3a; /*       primary text, headings, brand bar, game pages   */
+  --offwhite: #f5f4ef; /*   page background                                 */
+  --orange: #e77b42; /*     accent: rules, buttons, text on navy            */
+  --steel: #8297a5; /*      hairlines, borders (not small text on off-white) */
+  --graphite: #30383e; /*   body / secondary text, dates, meta              */
+  --orange-ink: #b24c17; /* small orange text & links on off-white: 4.84:1   */
+
+  --font-head: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --track: 0.08em;
+
+  color-scheme: light;
 }
 
+/* ---- 2. base -------------------------------------------------------------- */
 * {
   box-sizing: border-box;
 }
@@ -13,24 +30,272 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--offwhite);
+  color: var(--graphite);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--navy);
 }
 
 a {
-  color: var(--accent);
+  color: var(--orange-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-/* ---- game pages ---- */
+a:hover {
+  color: var(--navy);
+  text-decoration-color: var(--orange);
+}
+
+/* Orange-ink ring on off-white (brand orange is only 2.6:1 there), orange on navy. */
+:focus-visible {
+  outline: 2px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+
+.brand-bar :focus-visible,
+body.game :focus-visible {
+  outline-color: var(--orange);
+}
+
+/* mono label voice */
+.label,
+.entry time,
+.brand-bar .section,
+.game-bar .back {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+}
+
+/* ---- 3. layout ------------------------------------------------------------ */
+
+/* navy brand bar (gallery, originals): ties the arcade to the personal site */
+.brand-bar {
+  background: var(--navy);
+  color: var(--offwhite);
+}
+
+.brand-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 16px;
+}
+
+.brand-bar .logo {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+}
+
+.brand-bar .name {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--offwhite);
+  text-decoration: none;
+}
+
+.brand-bar .name:hover {
+  color: var(--orange);
+}
+
+.brand-bar .section {
+  font-size: 0.7rem;
+  color: var(--steel); /* 4.84:1 on navy */
+  padding-left: 12px;
+  border-left: 1px solid rgba(130, 151, 165, 0.5);
+}
+
+.gallery {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 16px 56px;
+}
+
+/* ---- 4. components -------------------------------------------------------- */
+
+/* page heading with the short orange drafting rule */
+.gallery header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-weight: 700;
+}
+
+.gallery header h1::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 2px;
+  background: var(--orange);
+  margin-bottom: 0.8rem;
+}
+
+.gallery header p {
+  margin: 0 0 14px;
+  max-width: 44rem;
+}
+
+.gallery header .more {
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+.crumbs {
+  margin: 0 0 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+/* cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 18px;
+  background: #ffffff;
+  border: 1px solid var(--steel);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.card > *:not(.card-media):not(.entry-media) {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+.card-media,
+.entry-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--navy);
+  border-bottom: 1px solid var(--steel);
+  margin-bottom: 6px;
+}
+
+.card-media img,
+.entry-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* og.png is 1200x630 with the 4:3 game centred */
+}
+
+.card h2 {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.card .controls {
+  font-size: 0.88rem;
+}
+
+/* primary action: orange filled, navy text (5.12:1) */
+.card .play {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: 1px solid var(--orange);
+  border-radius: 3px;
+  background: var(--orange);
+  color: var(--navy);
+  font: 500 0.76rem/1.2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.card .play:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--offwhite);
+}
+
+/* originals page entries */
+.entry time {
+  float: right;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--graphite);
+}
+
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto !important;
+  padding-top: 8px;
+  font-size: 0.9rem;
+}
+
+.entry-links .play {
+  margin-top: 0;
+}
+
+/* footer note */
+.gallery > footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--steel);
+  font-size: 0.85rem;
+}
+
+.gallery > footer p {
+  margin: 4px 0;
+}
+
+/* ---- game pages: navy frame around the canvas ------------------------------ */
+body.game {
+  background: var(--navy);
+  color: var(--offwhite);
+  color-scheme: dark;
+}
 
 .game-page {
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100svh;
-  padding: 8px 16px 12px;
-  gap: 8px;
+  padding: 10px 16px 12px;
+  gap: 10px;
 }
 
 .game-bar {
@@ -42,18 +307,34 @@ a {
   max-width: 1100px;
 }
 
+.game-bar .back {
+  font-size: 0.74rem;
+  color: var(--orange); /* 5.12:1 on navy */
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.game-bar .back:hover {
+  color: var(--offwhite);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+}
+
 .game-bar h1 {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
+  color: var(--offwhite);
+  text-align: right;
 }
 
 .stage {
   /* Largest box of the game's aspect ratio that fits the viewport. */
-  --chrome: 112px;
+  --chrome: 120px;
   width: min(100%, calc((100svh - var(--chrome)) * var(--aspect)));
   aspect-ratio: var(--aspect);
   max-width: 1100px;
+  outline: 1px solid var(--steel);
 }
 
 .stage canvas {
@@ -68,11 +349,15 @@ a {
   outline: none;
 }
 
+.stage:focus-within {
+  outline: 2px solid var(--orange);
+}
+
 .game-notes {
   width: 100%;
   max-width: 1100px;
-  color: var(--dim);
-  font-size: 0.85rem;
+  color: var(--steel); /* 4.84:1 on navy */
+  font-size: 0.84rem;
   text-align: center;
 }
 
@@ -80,124 +365,29 @@ a {
   margin: 2px 0;
 }
 
+.game-notes a {
+  color: var(--orange);
+}
+
+.game-notes a:hover {
+  color: var(--offwhite);
+}
+
 kbd {
-  font: inherit;
-  padding: 0 4px;
-  border: 1px solid #4a4660;
-  border-radius: 4px;
-  color: var(--fg);
+  font: 500 0.72rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  padding: 2px 6px;
+  border: 1px solid var(--offwhite);
+  border-radius: 3px;
+  color: var(--offwhite);
 }
 
-/* ---- gallery ---- */
-
-.gallery {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 24px 16px 48px;
-}
-
-.gallery header h1 {
-  margin: 0 0 4px;
-}
-
-.gallery header p {
-  margin: 0 0 24px;
-  color: var(--dim);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
-  gap: 16px;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px;
-  border: 1px solid #2a2738;
-  border-radius: 10px;
-  background: #13111d;
-}
-
-.card h2 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.card p {
-  margin: 0;
-  color: var(--dim);
-}
-
-.crumbs {
-  margin: 0 0 12px;
-}
-
-.gallery header p + p {
-  margin-top: -12px;
-}
-
-.gallery header .more {
-  font-weight: 600;
-}
-
-.entry {
-  padding: 0 0 16px;
-  overflow: hidden;
-}
-
-.entry > *:not(.entry-media) {
-  margin-left: 16px;
-  margin-right: 16px;
-}
-
-.entry-media {
-  display: block;
-  aspect-ratio: 4 / 3;
-  background: #140f0e;
-}
-
-.entry-media video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.entry h2 {
-  margin-top: 10px;
-}
-
-.entry time {
-  float: right;
-  color: var(--dim);
-  font: 0.75rem ui-monospace, Consolas, monospace;
-  font-weight: normal;
-  margin-top: 4px;
-}
-
-.entry-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto !important;
-  padding-top: 6px;
-}
-
-.entry-links .play {
-  margin-top: 0;
-}
-
-.card .play {
-  margin-top: auto;
-  align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #120a1c;
-  font-weight: 600;
-  text-decoration: none;
+/* ---- 5. motion -------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
