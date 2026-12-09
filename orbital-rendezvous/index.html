@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Orbital Rendezvous</title>
+    <meta
+      name="description"
+      content="One-button orbital phasing game: RK4 two-body dynamics, alternating retro/prograde burns, a 600 m/s delta-v budget. Catch the space station within 200 km and 50 m/s."
+    />
+    <meta property="og:title" content="Orbital Rendezvous" />
+    <meta
+      property="og:description"
+      content="One-button orbital phasing: slow down to speed up. Catch the station with a 600 m/s delta-v budget."
+    />
+    <meta property="og:type" content="website" />
+    <!-- TODO: og:image (screenshot of the game) -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../common/style.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <div class="game-bar">
+        <a href="../">← Arcade</a>
+        <h1>Orbital Rendezvous</h1>
+      </div>
+      <div class="stage" style="--aspect: 4 / 3">
+        <canvas id="game" tabindex="0" aria-label="Orbital Rendezvous game. Press Space, Enter, click or tap to start or cut a burn."></canvas>
+      </div>
+      <div class="game-notes">
+        <p><kbd>Space</kbd> / click / tap: start a burn, tap again to cut. Burns alternate retrograde, prograde, retrograde…</p>
+        <p>Reach the station: under 200 km and 50 m/s. Least delta-v used is your best.</p>
+        <p>Originally built in MATLAB for the MathWorks One-Button Game Mini Hack.</p>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
