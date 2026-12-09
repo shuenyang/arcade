@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>One-Button Space Arcade</title>
+    <meta
+      name="description"
+      content="Four one-button space games with real flight dynamics: a lunar lander, an orbital rendezvous and two reaction-wheel attitude games. Ported from MATLAB to the browser."
+    />
+    <meta property="og:title" content="One-Button Space Arcade" />
+    <meta
+      property="og:description"
+      content="Lunar landing, orbital phasing and reaction-wheel attitude control, each played with a single button."
+    />
+    <meta property="og:type" content="website" />
+    <!-- TODO: og:image (collage of the four games) -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="common/style.css" />
+  </head>
+  <body>
+    <main class="gallery">
+      <header>
+        <h1>One-Button Space Arcade</h1>
+        <p>
+          Four games, one button each, real flight dynamics. Originally built in MATLAB for the MathWorks One-Button
+          Game Mini Hack.
+        </p>
+      </header>
+
+      <section class="cards">
+        <article class="card">
+          <h2>Lunar Lander – Tap to Burn</h2>
+          <p>1-D powered descent: lunar gravity, rocket-equation mass loss and engine spool lag. Land below 3 m/s with fuel to spare.</p>
+          <p><strong>Controls:</strong> Space / click / tap toggles the engine on and off.</p>
+          <a class="play" href="lunar-lander/">Play</a>
+        </article>
+
+        <article class="card">
+          <h2>Orbital Rendezvous</h2>
+          <p>Two-body orbital phasing with a 600 m/s budget. Slow down to catch up, then match the station's orbit.</p>
+          <p><strong>Controls:</strong> Space / click / tap starts a burn, tap again to cut. Burns alternate retro and prograde.</p>
+          <a class="play" href="orbital-rendezvous/">Play</a>
+        </article>
+
+        <article class="card">
+          <h2>Single-Wheel Detumble</h2>
+          <p>One reaction wheel, conserved angular momentum and a delayed, noisy gyro. Stop the tumble before the wheel saturates.</p>
+          <p><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
+          <a class="play" href="rw-detumble/">Play</a>
+        </article>
+
+        <article class="card">
+          <h2>Single-Wheel Target Tracking</h2>
+          <p>Slew the satellite onto a ground station passing below and hold within 3° for 3 s.</p>
+          <p><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
+          <a class="play" href="rw-tracking/">Play</a>
+        </article>
+      </section>
+
+      <footer class="game-notes" style="margin-top: 32px">
+        <p>
+          <a href="https://github.com/shuenyang/arcade">Source on GitHub</a> ·
+          <a href="https://github.com/shuenyang/arcade/tree/main/matlab">MATLAB originals</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
