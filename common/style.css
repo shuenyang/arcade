@@ -283,6 +283,11 @@ body.game :focus-visible {
 }
 
 /* ---- game pages: navy frame around the canvas ------------------------------ */
+/* whole document navy on game pages (no off-white flash on overscroll) */
+html:has(> body.game) {
+  background: var(--navy);
+}
+
 body.game {
   background: var(--navy);
   color: var(--offwhite);
