@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lunar Lander – Tap to Burn</title>
+    <meta
+      name="description"
+      content="One-button lunar lander with real rocket physics: variable mass, engine spool lag, lunar gravity. Tap to toggle the engine and land below 3 m/s."
+    />
+    <meta property="og:title" content="Lunar Lander – Tap to Burn" />
+    <meta
+      property="og:description"
+      content="One-button lunar lander with real rocket physics. Tap to toggle the engine, land soft, save fuel."
+    />
+    <meta property="og:type" content="website" />
+    <!-- TODO: og:image (screenshot of the game) -->
+    <link rel="stylesheet" href="../common/style.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <div class="game-bar">
+        <a href="../">← Arcade</a>
+        <h1>Lunar Lander – Tap to Burn</h1>
+      </div>
+      <div class="stage" style="--aspect: 4 / 3">
+        <canvas id="game" tabindex="0" aria-label="Lunar Lander game. Press Space, Enter, click or tap to toggle the engine."></canvas>
+      </div>
+      <div class="game-notes">
+        <p><kbd>Space</kbd> / click / tap: engine ON / OFF. Touch down below 3 m/s; fuel left is your score.</p>
+        <p>Tip: coast, then one late full-thrust burn when the HUD turns red.</p>
+        <p>Originally built in MATLAB for the MathWorks One-Button Game Mini Hack.</p>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
