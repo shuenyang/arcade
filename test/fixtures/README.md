@@ -8,6 +8,8 @@ unmodified original entry (`matlab/*.txt`) with a scripted input sequence.
 | --- | --- |
 | `lunar-lander.csv`, `lunar-lander--*.csv` | `matlab/log_trajectory_lunar_lander.m` |
 | `orbital-rendezvous.csv`, `orbital-rendezvous--*.csv` | `matlab/log_trajectory_orbital_rendezvous.m` |
+| `rw-detumble.csv`, `rw-detumble--*.csv` | `matlab/log_trajectory_rw_detumble.m` |
+| `rw-tracking.csv`, `rw-tracking--*.csv` | `matlab/log_trajectory_rw_tracking.m` |
 
 Values are written with `%.17g` (round-trip double precision). Missing files
 make the corresponding test skip, not fail.

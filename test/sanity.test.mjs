@@ -156,3 +156,111 @@ test('orbital: no input -> out of time after 20 orbits', () => {
   assert.equal(s.res, orbital.RESULT.time);
   assert.ok(s.t > orbital.PARAMS.Tlim);
 });
+
+// ---------------------------------------------------------------- reaction-wheel games
+import * as detumble from '../rw-detumble/physics.js';
+import * as tracking from '../rw-tracking/physics.js';
+
+const W15 = (15 * Math.PI) / 180;
+function wheelRun(mod, init, events, extra = () => ({}), max = 5000) {
+  let s = mod.initialState(init);
+  let k = 0;
+  while (!s.done && k < max) {
+    k++;
+    const e = events[k] || '';
+    s = mod.step(s, { pressed: e.includes('p'), released: e.includes('r'), ...extra(k) }, mod.PARAMS.dt);
+  }
+  return { s, k };
+}
+
+test('detumble: momentum exchange keeps the original literals (6.667 ~ h/I_w)', () => {
+  // No disturbance: total H changes only by the literal mismatch
+  // tq*(I_w*6.667 - I_b*0.004) per motor substep (= +1e-7 N m s at tq = 0.1).
+  const P = detumble.PARAMS;
+  let s = detumble.initialState({ w: W15, be: 0, dq: 0 });
+  const H = (st) => P.Ib * st.w + P.Iw * (st.w + st.Wr);
+  const H0 = H(s);
+  s = detumble.step(s, { pressed: true, released: false, noise: 0 }, P.dt);
+  let substeps = Math.round(s.t / P.h);
+  for (let i = 0; i < 29; i++) {
+    const t0 = s.t;
+    s = detumble.step(s, { pressed: false, released: false, noise: 0 }, P.dt);
+    substeps += Math.round((s.t - t0) / P.h);
+  }
+  assert.equal(s.on, 1);
+  const expected = substeps * P.tq * (P.Iw * P.hOverIw - P.Ib * P.hOverIb);
+  assert.ok(Math.abs(H(s) - H0 - expected) < 1e-12, `dH ${H(s) - H0} vs ${expected}`);
+  assert.ok(expected > 0 && expected < 1e-4);
+});
+
+test('detumble: disturbance alone integrates dq(1 + .5 sin(t/20))/I_b', () => {
+  const P = detumble.PARAMS;
+  let s = detumble.initialState({ w: 0, be: 0, dq: 2e-3 });
+  for (let i = 0; i < 300; i++) s = detumble.step(s, { pressed: false, released: false, noise: 0 }, P.dt);
+  const T = s.t; // analytic: (dq/Ib) * (T + 10 (1 - cos(T/20)))
+  const exact = (2e-3 / P.Ib) * (T + 0.5 * 20 * (1 - Math.cos(T / 20)));
+  assert.ok(Math.abs(s.w - exact) / exact < 2e-3, `w ${s.w} vs ${exact}`); // Euler, h = 0.02
+});
+
+test('detumble: gyro delay is 15 substeps; time warp drops to 1.5x under 3 deg/s', () => {
+  const P = detumble.PARAMS;
+  let s = detumble.initialState({ w: W15, be: 0, dq: 2e-3 });
+  s = detumble.step(s, { pressed: false, released: false, noise: 0 }, P.dt);
+  assert.equal(s.gb.length, 15);
+  assert.equal(s.k, 5);
+  s = detumble.initialState({ w: 0.01, be: 0, dq: 0 });
+  s = detumble.step(s, { pressed: false, released: false, noise: 0 }, P.dt);
+  assert.equal(s.k, 1.5);
+});
+
+test('detumble: scripted hold detumbles; quick tap latches (original semantics)', () => {
+  const init = { w: W15, be: 0.5, dq: 2e-3 };
+  const win = wheelRun(detumble, init, { 20: 'p', 127: 'r' }, () => ({ noise: 0 })).s;
+  assert.ok(win.win);
+  const latch = wheelRun(detumble, init, { 20: 'pr' }, () => ({ noise: 0 })).s;
+  assert.ok(!latch.win && Math.abs(latch.Wr) >= detumble.PARAMS.WrMax);
+  assert.equal(latch.lk, detumble.PARAMS.lockout);
+});
+
+test('deferQuickRelease: a tap within one frame stops the motor next frame', () => {
+  const { motorCommand, deferQuickRelease } = detumble;
+  let m = { on: 0, d: 1, nx: 1, up: 0 };
+  let a = deferQuickRelease(true, true, false, false); // tap inside one frame
+  assert.deepEqual(a, { pressed: true, released: false, pending: true });
+  m = motorCommand(m, a);
+  assert.equal(m.on, 1);
+  a = deferQuickRelease(false, false, false, a.pending);
+  assert.equal(a.released, true);
+  m = motorCommand(m, a);
+  assert.deepEqual(m, { on: 0, d: 1, nx: -1, up: 1 });
+  // a re-press while still held is passed through unchanged
+  assert.deepEqual(deferQuickRelease(true, true, true, false), { pressed: true, released: true, pending: false });
+});
+
+test('tracking: momentum leak of the literals (1/2e3, 1.66717) is 5e-9 N m s per substep', () => {
+  // Exact coefficients would be tq*h/I_b = 5e-4 and tq*h/I_w + 5e-4 = 1.6671667;
+  // the literal 1.66717 leaks I_w*(1.66717 - 1.6671667) ~ 5e-9 N m s per motor substep.
+  const P = tracking.PARAMS;
+  let s = tracking.initialState({ be: 0 });
+  const H = (st) => P.Ib * st.w + P.Iw * (st.w + st.Wr);
+  s = tracking.step(s, { pressed: true, released: false }, P.dt);
+  for (let i = 0; i < 20; i++) s = tracking.step(s, { pressed: false, released: false }, P.dt);
+  const substeps = Math.round(s.t / P.h);
+  const perStep = P.Iw * (P.dWr - 1 / P.dwDiv) - P.Ib / P.dwDiv;
+  assert.ok(Math.abs(s.w) > 0.005);
+  assert.ok(Math.abs(H(s) - substeps * perStep) < 1e-12, `H ${H(s)} vs ${substeps * perStep}`);
+  assert.ok(Math.abs(perStep) < 1e-8);
+});
+
+test('tracking: stations hand over as they set; lock and saturation endings', () => {
+  const P = tracking.PARAMS;
+  let s = tracking.initialState({ be: 0 });
+  for (let i = 0; i < 1000; i++) s = tracking.step(s, { pressed: false, released: false }, P.dt); // ~333 s game; first set at ~294 s
+  assert.ok(s.L0 > P.L0, 'next station rose');
+  const s0 = tracking.initialState({ be: 0 });
+  const be = s0.al + (100 * Math.PI) / 180;
+  const win = wheelRun(tracking, { be }, { 20: 'p', 59: 'r', 65: 'p', 103: 'r' }).s;
+  assert.ok(win.win && win.lk >= P.lockTime);
+  const latch = wheelRun(tracking, { be }, { 20: 'pr' }).s;
+  assert.ok(!latch.win && Math.abs(latch.Wr) >= P.WrMax);
+});

@@ -23,6 +23,8 @@ import { dirname, join } from 'node:path';
 
 import * as lander from '../lunar-lander/physics.js';
 import * as orbital from '../orbital-rendezvous/physics.js';
+import * as detumble from '../rw-detumble/physics.js';
+import * as tracking from '../rw-tracking/physics.js';
 
 const RTOL = 1e-9;
 const ATOL = 1e-9;
@@ -89,6 +91,56 @@ const GAMES = [
             tc: [s.t, r.tc], dvU: [s.dvU, r.dvU], acc: [s.acc, r.acc], dR: [s.dR, r.dR], dV: [s.dV, r.dV],
           },
           disc: { on: [s.on, r.on], d: [s.d, r.d], nx: [s.nx, r.nx], u: [s.u, r.u], st: [s.done ? 2 : 1, r.st] },
+        };
+      }
+    },
+  },
+  {
+    // Euler with + - * / and sin(t/20) in the disturbance (~1 ulp between
+    // libms, scaled by dq*h/I ~ 1e-6, so ~1e-22 per step). The gyro noise is
+    // replayed from the fixture's `noise` column (the exact randn sample).
+    prefix: 'rw-detumble',
+    script: 'matlab/log_trajectory_rw_detumble.m',
+    *replay(rows) {
+      const P = detumble.PARAMS;
+      const r0 = rows[0];
+      let s = detumble.initialState({ w: r0.w, be: r0.be, dq: r0.dq });
+      for (const r of rows) {
+        if (r.frame > 0) {
+          s = detumble.step(s, { pressed: r.press === 1, released: r.release === 1, noise: r.noise }, P.dt);
+        }
+        yield {
+          row: r,
+          cont: {
+            w: [s.w, r.w], Wr: [s.Wr, r.Wr], be: [s.be, r.be], tc: [s.t, r.tc], wv: [s.wv, r.wv],
+            wm: [s.wm, r.wm], k: [s.k, r.k], acc: [s.acc, r.acc], hd: [s.hd, r.hd],
+          },
+          disc: {
+            on: [s.on, r.on], d: [s.d, r.d], nx: [s.nx, r.nx], st: [s.done ? 2 : 1, r.st], win: [Number(s.win), r.win],
+          },
+        };
+      }
+    },
+  },
+  {
+    // Body/wheel update is + - * / only; atan2/sin/cos/mod enter only the
+    // pointing error (lock condition) and the displayed target rate.
+    prefix: 'rw-tracking',
+    script: 'matlab/log_trajectory_rw_tracking.m',
+    *replay(rows) {
+      const P = tracking.PARAMS;
+      let s = tracking.initialState({ be: rows[0].be });
+      for (const r of rows) {
+        if (r.frame > 0) s = tracking.step(s, { pressed: r.press === 1, released: r.release === 1 }, P.dt);
+        yield {
+          row: r,
+          cont: {
+            w: [s.w, r.w], Wr: [s.Wr, r.Wr], be: [s.be, r.be], tc: [s.t, r.tc], wv: [s.wv, r.wv],
+            L0: [s.L0, r.L0], lk: [s.lk, r.lk], ar: [s.ar, r.ar], er: [s.er, r.er], acc: [s.acc, r.acc],
+          },
+          disc: {
+            on: [s.on, r.on], d: [s.d, r.d], nx: [s.nx, r.nx], st: [s.done ? 2 : 1, r.st], win: [Number(s.win), r.win],
+          },
         };
       }
     },
