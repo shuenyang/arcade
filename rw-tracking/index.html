@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Single-Wheel Target Tracking</title>
+    <meta
+      name="description"
+      content="One-button spacecraft pointing game: hold to spin a reaction wheel, turn the satellite onto a ground station and track it as it passes below."
+    />
+    <meta property="og:title" content="Single-Wheel Target Tracking" />
+    <meta
+      property="og:description"
+      content="Point a satellite at a passing ground station using only one reaction wheel and one button."
+    />
+    <meta property="og:type" content="website" />
+    <!-- TODO: og:image (screenshot of the game) -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../common/style.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <div class="game-bar">
+        <a href="../">← Arcade</a>
+        <h1>Single-Wheel Target Tracking</h1>
+      </div>
+      <div class="stage" style="--aspect: 4 / 3">
+        <canvas id="game" tabindex="0" aria-label="Single-Wheel Target Tracking game. Hold Space, Enter, the mouse button or a finger to spin the reaction wheel."></canvas>
+      </div>
+      <div class="game-notes">
+        <p><kbd>Space</kbd> / click / tap: hold to spin the wheel, release to stop. Each hold reverses direction.</p>
+        <p>Keep the boresight within 3° of the station for 3 s. Fastest lock is your best.</p>
+        <p>Originally built in MATLAB for the MathWorks One-Button Game Mini Hack.</p>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
