@@ -1,7 +1,12 @@
 # arcade
 
-Four one-button space games built on real flight dynamics. I originally wrote them in MATLAB for
-the MathWorks One-Button Game Mini Hack; this repository ports them to plain browser JavaScript.
+Small space minigames, one button each, built on real flight dynamics. The idea came from the
+[MATLAB One-Button Game Mini Hack](https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries)
+(November 2026), where I wrote the first four in MATLAB. This repository rebuilds them for the
+browser, and I plan to add more space-related minigames over time.
+
+The original contest entries, with gameplay recordings and links to MATLAB Central, are on the
+[Original MATLAB entries](https://shuenyang.github.io/arcade/originals/) page.
 
 **Play:** https://shuenyang.github.io/arcade/ (once GitHub Pages is enabled for this repository)
 
@@ -64,6 +69,7 @@ release within the same frame stops the motor instead of latching it on.
 
 ```
 index.html            gallery
+originals/            the original MATLAB contest entries (recordings, MATLAB Central links)
 common/               loop, one-button input, HiDPI canvas, text, storage, RNGs, MATLAB helpers
 lunar-lander/         physics.js, game.js, index.html
 orbital-rendezvous/   physics.js, game.js, index.html

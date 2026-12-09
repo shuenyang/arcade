@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Original MATLAB Entries | One-Button Space Arcade</title>
+    <meta
+      name="description"
+      content="The MATLAB One-Button Game Mini Hack entries (November 2026) that started the One-Button Space Arcade: lunar lander, orbital rendezvous, reaction-wheel detumble and target tracking."
+    />
+    <meta property="og:title" content="Original MATLAB Entries | One-Button Space Arcade" />
+    <meta
+      property="og:description"
+      content="The four MATLAB contest entries that started the One-Button Space Arcade."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://shuenyang.github.io/arcade/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The four One-Button Space Arcade games: lunar lander, orbital rendezvous, reaction-wheel detumble and target tracking" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://shuenyang.github.io/arcade/originals/" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../common/style.css" />
+  </head>
+  <body>
+    <main class="gallery">
+      <p class="crumbs"><a href="../">← Arcade</a></p>
+      <header>
+        <h1>Original MATLAB entries</h1>
+        <p>
+          These four games started as my entries to the
+          <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries">MATLAB One-Button Game Mini Hack</a>
+          (November 2026): one-button games written in MATLAB, mostly about keeping a spacecraft pointed where it
+          should be. Writing them gave me the idea for this arcade.
+        </p>
+        <p>
+          <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries?contributor_id=43102866">All my entries</a>
+          · <a href="https://www.mathworks.com/matlabcentral/profile/authors/43102866" rel="me">MATLAB Central profile</a>
+          · <a href="https://github.com/shuenyang/arcade/tree/main/matlab">MATLAB source</a>
+        </p>
+      </header>
+
+      <section class="cards">
+        <article class="card entry">
+          <a class="entry-media" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16677" aria-label="Single-Wheel Target Tracking on MATLAB Central">
+            <video src="media/target-tracking.mp4" poster="media/target-tracking.jpg" muted loop playsinline preload="none"></video>
+          </a>
+          <h2>Single-Wheel Target Tracking <time datetime="2026-11-24">2026-11-24</time></h2>
+          <p>Slew a single reaction wheel to keep the camera on a ground target as it passes overhead.</p>
+          <p class="entry-links">
+            <a class="play" href="../rw-tracking/">Play in the browser</a>
+            <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16677">MATLAB Central entry</a>
+          </p>
+        </article>
+
+        <article class="card entry">
+          <a class="entry-media" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16644" aria-label="Single-Wheel Detumble on MATLAB Central">
+            <video src="media/detumble.mp4" poster="media/detumble.jpg" muted loop playsinline preload="none"></video>
+          </a>
+          <h2>Single-Wheel Detumble <time datetime="2026-11-20">2026-11-20</time></h2>
+          <p>Spin the wheel up and down to null the body rate without saturating at 6000 rpm.</p>
+          <p class="entry-links">
+            <a class="play" href="../rw-detumble/">Play in the browser</a>
+            <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16644">MATLAB Central entry</a>
+          </p>
+        </article>
+
+        <article class="card entry">
+          <a class="entry-media" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16554" aria-label="Orbital Rendezvous on MATLAB Central">
+            <video src="media/rendezvous.mp4" poster="media/rendezvous.jpg" muted loop playsinline preload="none"></video>
+          </a>
+          <h2>Orbital Rendezvous <time datetime="2026-11-10">2026-11-10</time></h2>
+          <p>Time your burns to close in on a target spacecraft in orbit.</p>
+          <p class="entry-links">
+            <a class="play" href="../orbital-rendezvous/">Play in the browser</a>
+            <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16554">MATLAB Central entry</a>
+          </p>
+        </article>
+
+        <article class="card entry">
+          <a class="entry-media" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16442" aria-label="Lunar Lander – Tap to Burn on MATLAB Central">
+            <video src="media/lunar-lander.mp4" poster="media/lunar-lander.jpg" muted loop playsinline preload="none"></video>
+          </a>
+          <h2>Lunar Lander – Tap to Burn <time datetime="2026-11-02">2026-11-02</time></h2>
+          <p>Tap to fire the engine and set down gently on the Moon.</p>
+          <p class="entry-links">
+            <a class="play" href="../lunar-lander/">Play in the browser</a>
+            <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16442">MATLAB Central entry</a>
+          </p>
+        </article>
+      </section>
+
+      <footer class="game-notes" style="margin-top: 32px">
+        <p>Previews are screen recordings of the MATLAB versions. Each MATLAB Central entry can be played and remixed in the browser there.</p>
+        <p><a href="https://shuenyang.github.io/">shuenyang.github.io</a></p>
+      </footer>
+    </main>
+    <script>
+      // Play previews only while they are on screen (and never with reduced motion).
+      (function () {
+        var vids = document.querySelectorAll('.entry video');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              var p = e.target.play();
+              if (p && p.catch) p.catch(function () {});
+            } else e.target.pause();
+          });
+        }, { threshold: 0.35 });
+        vids.forEach(function (v) { io.observe(v); });
+      })();
+    </script>
+  </body>
+</html>

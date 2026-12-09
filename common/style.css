@@ -131,6 +131,66 @@ kbd {
   color: var(--dim);
 }
 
+.crumbs {
+  margin: 0 0 12px;
+}
+
+.gallery header p + p {
+  margin-top: -12px;
+}
+
+.gallery header .more {
+  font-weight: 600;
+}
+
+.entry {
+  padding: 0 0 16px;
+  overflow: hidden;
+}
+
+.entry > *:not(.entry-media) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.entry-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #140f0e;
+}
+
+.entry-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry h2 {
+  margin-top: 10px;
+}
+
+.entry time {
+  float: right;
+  color: var(--dim);
+  font: 0.75rem ui-monospace, Consolas, monospace;
+  font-weight: normal;
+  margin-top: 4px;
+}
+
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto !important;
+  padding-top: 6px;
+}
+
+.entry-links .play {
+  margin-top: 0;
+}
+
 .card .play {
   margin-top: auto;
   align-self: flex-start;
