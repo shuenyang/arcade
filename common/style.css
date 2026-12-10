@@ -74,7 +74,6 @@ body.game :focus-visible {
 
 /* mono label voice */
 .label,
-.entry time,
 .brand-bar .section,
 .game-bar .back {
   font-family: var(--font-mono);
@@ -85,7 +84,7 @@ body.game :focus-visible {
 
 /* ---- 3. layout ------------------------------------------------------------ */
 
-/* navy brand bar (gallery, originals): ties the arcade to the personal site */
+/* navy brand bar (gallery): ties the arcade to the personal site */
 .brand-bar {
   background: var(--navy);
   color: var(--offwhite);
@@ -154,23 +153,6 @@ body.game :focus-visible {
   max-width: 44rem;
 }
 
-.gallery header .more {
-  margin-bottom: 32px;
-  font-weight: 500;
-}
-
-.crumbs {
-  margin: 0 0 20px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: var(--track);
-}
-
-.crumbs a {
-  text-decoration: none;
-}
-
 /* cards */
 .cards {
   display: grid;
@@ -189,13 +171,12 @@ body.game :focus-visible {
   overflow: hidden;
 }
 
-.card > *:not(.card-media):not(.entry-media) {
+.card > *:not(.card-media) {
   margin-left: 18px;
   margin-right: 18px;
 }
 
-.card-media,
-.entry-media {
+.card-media {
   display: block;
   aspect-ratio: 4 / 3;
   background: var(--navy);
@@ -203,8 +184,7 @@ body.game :focus-visible {
   margin-bottom: 6px;
 }
 
-.card-media img,
-.entry-media video {
+.card-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -248,29 +228,26 @@ body.game :focus-visible {
   color: var(--offwhite);
 }
 
-/* originals page entries */
-.entry time {
-  float: right;
-  margin-top: 6px;
-  font-size: 0.7rem;
-  color: var(--graphite);
-}
-
-.entry-links {
+/* card footer: Play on the left, MATLAB entry on the right */
+.card .card-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  margin-top: auto !important;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: auto;
   padding-top: 8px;
-  font-size: 0.9rem;
 }
 
-.entry-links .play {
+.card .card-actions .play {
   margin-top: 0;
 }
 
-/* footer note */
+.card .matlab {
+  font-size: 0.88rem;
+}
+
+
 .gallery > footer {
   margin-top: 40px;
   padding-top: 16px;
