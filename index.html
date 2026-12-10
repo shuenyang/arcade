@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="common/style.css?v=20261210" />
+    <link rel="stylesheet" href="common/style.css?v=20261210b" />
   </head>
   <body>
     <header class="brand-bar">
@@ -39,10 +39,9 @@
         <h1>One-Button Space Arcade</h1>
         <p>
           Small space minigames, one button each, built on real flight dynamics. The idea came from the MathWorks
-          One-Button Game Mini Hack (November 2026): writing four entries in MATLAB showed me how much spacecraft
+          <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries">One-Button Game Mini Hack</a> (November 2026): writing four entries in MATLAB showed me how much spacecraft
           GNC fits into a single button. These are those four, rebuilt for the browser, and I plan to add more.
         </p>
-        <p class="more"><a href="originals/">See the original MATLAB contest entries →</a></p>
       </header>
 
       <section class="cards">
@@ -51,7 +50,10 @@
           <h2>Lunar Lander – Tap to Burn</h2>
           <p>1-D powered descent: lunar gravity, rocket-equation mass loss and engine spool lag. Land below 3 m/s with fuel to spare.</p>
           <p class="controls"><strong>Controls:</strong> Space / click / tap toggles the engine on and off.</p>
-          <a class="play" href="lunar-lander/">Play</a>
+          <p class="card-actions">
+            <a class="play" href="lunar-lander/">Play</a>
+            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16442">MATLAB entry →</a>
+          </p>
         </article>
 
         <article class="card">
@@ -59,7 +61,10 @@
           <h2>Orbital Rendezvous</h2>
           <p>Two-body orbital phasing with a 600 m/s budget. Slow down to catch up, then match the station's orbit.</p>
           <p class="controls"><strong>Controls:</strong> Space / click / tap starts a burn, tap again to cut. Burns alternate retro and prograde.</p>
-          <a class="play" href="orbital-rendezvous/">Play</a>
+          <p class="card-actions">
+            <a class="play" href="orbital-rendezvous/">Play</a>
+            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16554">MATLAB entry →</a>
+          </p>
         </article>
 
         <article class="card">
@@ -67,7 +72,10 @@
           <h2>Single-Wheel Detumble</h2>
           <p>One reaction wheel, conserved angular momentum and a delayed, noisy gyro. Stop the tumble before the wheel saturates.</p>
           <p class="controls"><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
-          <a class="play" href="rw-detumble/">Play</a>
+          <p class="card-actions">
+            <a class="play" href="rw-detumble/">Play</a>
+            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16644">MATLAB entry →</a>
+          </p>
         </article>
 
         <article class="card">
@@ -75,14 +83,16 @@
           <h2>Single-Wheel Target Tracking</h2>
           <p>Slew the satellite onto a ground station passing below and hold within 3° for 3 s.</p>
           <p class="controls"><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
-          <a class="play" href="rw-tracking/">Play</a>
+          <p class="card-actions">
+            <a class="play" href="rw-tracking/">Play</a>
+            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16677">MATLAB entry →</a>
+          </p>
         </article>
       </section>
 
       <footer>
         <p>
           <a href="https://shuenyang.github.io/">shuenyang.github.io</a> ·
-          <a href="originals/">Original MATLAB entries</a> ·
           <a href="https://github.com/shuenyang/arcade">Source on GitHub</a>
         </p>
       </footer>
