@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="common/style.css?v=20261210b" />
+    <link rel="stylesheet" href="common/style.css?v=20261215" />
   </head>
   <body>
     <header class="brand-bar">
@@ -40,12 +40,19 @@
         <p>
           Small space minigames, one button each, built on real flight dynamics. The idea came from the MathWorks
           <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries">One-Button Game Mini Hack</a> (November 2026): writing four entries in MATLAB showed me how much spacecraft
-          GNC fits into a single button. These are those four, rebuilt for the browser, plus Coriolis Catch, the first one written for the browser from the start. I plan to add more.
+          GNC fits into a single button. There's more coming up. Enjoy!
         </p>
       </header>
 
+      <div class="sort" role="group" aria-label="Sort games">
+        <span class="sort-label">Sort</span>
+        <button type="button" data-sort="oldest" aria-pressed="true">Oldest first</button>
+        <button type="button" data-sort="newest" aria-pressed="false">Newest first</button>
+        <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+      </div>
+
       <section class="cards">
-        <article class="card">
+        <article class="card" data-order="1">
           <a class="card-media" href="lunar-lander/" tabindex="-1" aria-hidden="true"><img src="lunar-lander/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
           <h2>Lunar Lander – Tap to Burn</h2>
           <p>1-D powered descent: lunar gravity, rocket-equation mass loss and engine spool lag. Land below 3 m/s with fuel to spare.</p>
@@ -56,7 +63,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-order="2">
           <a class="card-media" href="orbital-rendezvous/" tabindex="-1" aria-hidden="true"><img src="orbital-rendezvous/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
           <h2>Orbital Rendezvous</h2>
           <p>Two-body orbital phasing with a 600 m/s budget. Slow down to catch up, then match the station's orbit.</p>
@@ -67,7 +74,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-order="3">
           <a class="card-media" href="rw-detumble/" tabindex="-1" aria-hidden="true"><img src="rw-detumble/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
           <h2>Single-Wheel Detumble</h2>
           <p>One reaction wheel, conserved angular momentum and a delayed, noisy gyro. Stop the tumble before the wheel saturates.</p>
@@ -78,7 +85,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-order="4">
           <a class="card-media" href="rw-tracking/" tabindex="-1" aria-hidden="true"><img src="rw-tracking/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
           <h2>Single-Wheel Target Tracking</h2>
           <p>Slew the satellite onto a ground station passing below and hold within 3° for 3 s.</p>
@@ -89,7 +96,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-order="5">
           <a class="card-media" href="coriolis/" tabindex="-1" aria-hidden="true"><img src="coriolis/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
           <h2>Coriolis Catch</h2>
           <p>Play catch on a spinning space station, then fire across a spinning Earth. The crew's view and the outside view side by side: the ball only curves in one of them.</p>
@@ -107,5 +114,27 @@
         </p>
       </footer>
     </main>
+    <script>
+      (() => {
+        const cards = document.querySelector('.cards');
+        const buttons = document.querySelectorAll('.sort button');
+        const title = (c) => c.querySelector('h2').textContent;
+        const order = {
+          oldest: (a, b) => a.dataset.order - b.dataset.order,
+          newest: (a, b) => b.dataset.order - a.dataset.order,
+          az: (a, b) => title(a).localeCompare(title(b)),
+        };
+        function apply(key) {
+          if (!order[key]) return;
+          [...cards.children].sort(order[key]).forEach((c) => cards.appendChild(c));
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sort === key)));
+          try { localStorage.setItem('arcade.sort', key); } catch {}
+        }
+        buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.sort)));
+        let saved = null;
+        try { saved = localStorage.getItem('arcade.sort'); } catch {}
+        if (saved) apply(saved);
+      })();
+    </script>
   </body>
 </html>

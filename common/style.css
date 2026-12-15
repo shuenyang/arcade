@@ -153,6 +153,45 @@ body.game :focus-visible {
   max-width: 44rem;
 }
 
+/* sort control: mono segmented buttons, orange when selected */
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.sort-label {
+  font: 500 0.76rem/1.2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  color: var(--graphite);
+}
+
+.sort button {
+  padding: 6px 12px;
+  border: 1px solid var(--steel);
+  border-radius: 3px;
+  background: #ffffff;
+  color: var(--navy);
+  font: 500 0.76rem/1.2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sort button:hover {
+  border-color: var(--navy);
+}
+
+.sort button[aria-pressed='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--offwhite);
+}
+
 /* cards */
 .cards {
   display: grid;
