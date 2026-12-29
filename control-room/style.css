@@ -1,0 +1,684 @@
+/* Control Room: scene, hotspots, inventory and puzzle panels.
+   Loaded after common/style.css and uses its tokens. The placeholder look
+   (blueprint grid, dashed hotspots) is temporary until the art exists. */
+
+.cr-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #0e1c27;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.14s ease;
+}
+
+.cr-scene.cr-fading {
+  opacity: 0;
+}
+
+.cr-view,
+.cr-backdrop,
+.cr-hotspots,
+.cr-puzzle {
+  position: absolute;
+  inset: 0;
+}
+
+/* the rotating layer: art + hotspots turn together when the view rolls */
+.cr-view {
+  transition: transform 0.28s ease;
+}
+
+.cr-view.cr-instant {
+  transition: none;
+}
+
+.cr-hotspots,
+.cr-puzzle {
+  pointer-events: none;
+}
+
+.cr-hotspots > *,
+.cr-puzzle > * {
+  pointer-events: auto;
+}
+
+.cr-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- placeholder art --------------------------------------------------------- */
+.cr-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6cqw;
+  padding: 3cqw 4cqw 9cqw; /* bottom clears the back arrow */
+  background:
+    repeating-linear-gradient(0deg, rgba(130, 151, 165, 0.09) 0 1px, transparent 1px 5cqw),
+    repeating-linear-gradient(90deg, rgba(130, 151, 165, 0.09) 0 1px, transparent 1px 5cqw),
+    #0e1c27;
+}
+
+/* face placeholders: text sits on the far wall of the perspective drawing */
+.cr-placeholder.cr-ph-face {
+  inset: 14%;
+  padding: 2cqw 2.4cqw;
+  background: none;
+}
+
+.cr-persp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cr-persp .s-top { fill: #1d3243; }
+.cr-persp .s-bottom { fill: #0b1720; }
+.cr-persp .s-left,
+.cr-persp .s-right { fill: #142635; }
+.cr-persp .s-light { fill: rgba(245, 244, 239, 0.1); }
+.cr-persp .s-far { fill: #182c3b; stroke: rgba(130, 151, 165, 0.55); stroke-width: 0.3; }
+
+.cr-persp .s-lines {
+  fill: none;
+  stroke: rgba(130, 151, 165, 0.22);
+  stroke-width: 0.18;
+}
+
+.cr-persp .s-labels {
+  fill: rgba(130, 151, 165, 0.75);
+  font: 500 1.9px var(--font-mono);
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+}
+
+.cr-placeholder p {
+  margin: 0;
+  max-width: 70cqw;
+}
+
+.cr-ph-kind {
+  font: 400 1.4cqw/1.2 var(--font-mono);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.cr-ph-title {
+  font: 600 3cqw/1.2 var(--font-head);
+  color: var(--offwhite);
+}
+
+.cr-ph-desc {
+  font: 400 1.8cqw/1.45 var(--font-body);
+  color: var(--steel);
+}
+
+.cr-screen {
+  position: absolute;
+  margin: 0;
+  padding: 2cqw;
+  overflow: hidden;
+  background: #050a0e;
+  border: 1px solid rgba(130, 151, 165, 0.5);
+  color: #d9e4ea;
+  font: 400 1.75cqw/1.5 var(--font-mono);
+  white-space: pre-wrap;
+}
+
+.cr-debug-tag {
+  position: absolute;
+  left: 15%;
+  top: 15%;
+  margin: 0;
+  font: 400 1.3cqw/1 var(--font-mono);
+  color: var(--orange);
+}
+
+/* ---- hotspots ------------------------------------------------------------------ */
+.cr-hotspot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* outlined and labelled while there is no art (or with ?debug) */
+.cr-hotspot[data-label] {
+  border: 1px dashed rgba(231, 123, 66, 0.75);
+  background: rgba(231, 123, 66, 0.06);
+}
+
+.cr-hotspot[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 0.6cqw;
+  left: 0.8cqw;
+  font: 500 1.3cqw/1.2 var(--font-mono);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.cr-hotspot:hover,
+.cr-hotspot:focus-visible {
+  background: rgba(231, 123, 66, 0.16);
+}
+
+.cr-holding .cr-hotspot {
+  cursor: copy;
+}
+
+/* ---- navigation arrows ------------------------------------------------------------ */
+.cr-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(36px, 6cqw);
+  height: max(36px, 6cqw);
+  padding: 0;
+  border: 1px solid rgba(245, 244, 239, 0.35);
+  border-radius: 50%;
+  background: rgba(23, 42, 58, 0.55);
+  color: var(--offwhite);
+  font: 400 max(22px, 3.6cqw)/1 var(--font-head);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cr-nav[hidden] {
+  display: none;
+}
+
+.cr-nav svg {
+  width: 45%;
+  height: 45%;
+}
+
+.cr-nav:hover {
+  background: rgba(23, 42, 58, 0.9);
+  border-color: var(--orange);
+}
+
+.cr-left {
+  left: 1.5cqw;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.cr-right {
+  right: 1.5cqw;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.cr-up {
+  left: 50%;
+  top: 1.5cqw;
+  translate: -50% 0;
+}
+
+.cr-down {
+  left: 50%;
+  bottom: 1.5cqw;
+  translate: -50% 0;
+}
+
+/* smaller square tools: back (close-ups) and roll (faces) */
+.cr-tool {
+  display: grid;
+  place-items: center;
+  width: max(34px, 5cqw);
+  height: max(34px, 5cqw);
+  padding: 0;
+  border: 1px solid rgba(245, 244, 239, 0.35);
+  border-radius: 4px;
+  background: rgba(23, 42, 58, 0.55);
+  color: var(--offwhite);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cr-tool svg {
+  width: 55%;
+  height: 55%;
+}
+
+.cr-tool:hover {
+  background: rgba(23, 42, 58, 0.9);
+  border-color: var(--orange);
+}
+
+.cr-tool[hidden],
+.cr-roll[hidden] {
+  display: none;
+}
+
+.cr-back {
+  position: absolute;
+  left: 1.5cqw;
+  top: 1.5cqw;
+}
+
+.cr-roll {
+  position: absolute;
+  right: 1.5cqw;
+  bottom: 1.5cqw;
+  display: flex;
+  gap: 0.8cqw;
+}
+
+.cr-where {
+  position: absolute;
+  right: 1.5cqw;
+  top: 1.5cqw;
+  max-width: 40%;
+  margin: 0;
+  padding: 0.4cqw 0.9cqw;
+  border-radius: 3px;
+  background: rgba(14, 28, 39, 0.7);
+  font: 400 max(10px, 1.3cqw)/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--steel);
+  pointer-events: none;
+}
+
+/* ---- game window: title bar, scene, side panel -------------------------------------- */
+/* One framed window holds the whole game. --s is the scene's side: the largest square
+   that fits beside the panel (or above it on narrow screens). */
+.cr-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 100svh;
+  padding: 10px 16px 16px;
+}
+
+.cr-exit {
+  align-self: center;
+  width: min(100%, 1180px);
+  font-size: 0.74rem;
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.cr-exit:hover {
+  color: var(--offwhite);
+  text-decoration: underline;
+}
+
+.cr-window {
+  --panel: 250px;
+  --gap: 12px;
+  --pad: 12px;
+  --bar: 40px;
+  --s: min(840px, 100svh - 128px, 100vw - 34px - 2 * var(--pad) - var(--gap) - var(--panel));
+  position: relative;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(130, 151, 165, 0.55);
+  border-radius: 6px;
+  background: #0a1620;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.cr-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--bar);
+  padding: 0 var(--pad);
+  border-bottom: 1px solid rgba(130, 151, 165, 0.3);
+  background: #0e1c27;
+}
+
+.cr-titlebar h1 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  font: 600 0.95rem/1 var(--font-head);
+  color: var(--offwhite);
+  white-space: nowrap;
+}
+
+.cr-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.cr-bar-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid rgba(130, 151, 165, 0.6);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--steel);
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cr-bar-btn:hover,
+.cr-bar-btn[aria-expanded='true'],
+.cr-bar-btn[aria-pressed='true'] {
+  color: var(--offwhite);
+  border-color: var(--orange);
+}
+
+.cr-bar-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cr-bar-btn .cr-fs-exit,
+.cr-bar-btn[aria-pressed='true'] .cr-fs-enter {
+  display: none;
+}
+
+.cr-bar-btn[aria-pressed='true'] .cr-fs-exit {
+  display: inline;
+}
+
+.cr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cr-body {
+  display: flex;
+  gap: var(--gap);
+  padding: var(--pad);
+}
+
+.cr-stage {
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  outline: 1px solid rgba(130, 151, 165, 0.45);
+}
+
+.cr-stage:focus-within {
+  outline: 2px solid var(--orange);
+}
+
+.cr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: var(--panel);
+  min-width: 0;
+}
+
+.cr-panel-label {
+  margin: 4px 0 0;
+  font: 500 0.66rem/1.2 var(--font-mono);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.cr-message {
+  min-height: 7.5em;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(130, 151, 165, 0.3);
+  border-radius: 3px;
+  background: #050c12;
+  font: 400 0.88rem/1.55 var(--font-body);
+  color: var(--offwhite);
+}
+
+.cr-inventory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cr-slot {
+  min-height: 48px;
+  padding: 6px;
+  border: 1px solid rgba(130, 151, 165, 0.5);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--offwhite);
+  font: 500 0.7rem/1.25 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cr-slot:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.cr-slot[aria-pressed='true'] {
+  border-color: var(--orange);
+  background: rgba(231, 123, 66, 0.18);
+}
+
+.cr-panel-hint {
+  margin: auto 0 0;
+  font: 400 0.74rem/1.5 var(--font-body);
+  color: var(--steel);
+}
+
+/* help overlay, inside the window */
+.cr-help {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  overflow-y: auto;
+  padding: 16px;
+  background: rgba(5, 12, 18, 0.82);
+}
+
+.cr-help[hidden] {
+  display: none;
+}
+
+.cr-help-card {
+  width: min(520px, 100%);
+  padding: 20px 24px;
+  border: 1px solid rgba(130, 151, 165, 0.55);
+  border-radius: 6px;
+  background: #0e1c27;
+  color: var(--offwhite);
+}
+
+.cr-help-card h2 {
+  margin: 0 0 10px;
+  color: var(--offwhite);
+  font: 600 1.1rem/1.2 var(--font-head);
+}
+
+.cr-help-card ul {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font: 400 0.9rem/1.6 var(--font-body);
+}
+
+.cr-help-card li + li {
+  margin-top: 4px;
+}
+
+/* full screen: the window is the whole screen (the Fullscreen API, or a fixed
+   fallback where element full screen is unavailable, e.g. iPhone Safari) */
+.cr-window:fullscreen,
+.cr-window.cr-max {
+  --s: min(100vh - var(--bar) - 2 * var(--pad), 100vw - 2 * var(--pad) - var(--gap) - var(--panel));
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: #07111a;
+}
+
+.cr-window.cr-max {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+}
+
+.cr-window:fullscreen .cr-body,
+.cr-window.cr-max .cr-body {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.cr-window::backdrop {
+  background: #07111a;
+}
+
+/* narrow screens: the panel goes under the scene */
+@media (max-width: 760px) {
+  .cr-page {
+    padding: 8px 8px 12px;
+  }
+
+  .cr-window {
+    --pad: 8px;
+    --s: min(100vw - 18px - 2 * var(--pad), 100svh - 110px);
+    width: 100%;
+  }
+
+  .cr-body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cr-panel {
+    width: 100%;
+  }
+
+  .cr-message {
+    min-height: 4.8em;
+  }
+
+  .cr-inventory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cr-panel-hint {
+    display: none;
+  }
+
+  .cr-window:fullscreen,
+  .cr-window.cr-max {
+    --s: min(100vw - 2 * var(--pad), 100vh - var(--bar) - 200px);
+    overflow-y: auto;
+  }
+}
+
+.cr-wip {
+  font: 400 0.68rem/1 var(--font-mono);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--orange);
+  vertical-align: middle;
+}
+
+/* ---- keypad puzzle ------------------------------------------------------------------- */
+.cr-keypad {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(44cqw, 320px);
+  min-width: 200px;
+  padding: 2cqw;
+  border: 1px solid rgba(130, 151, 165, 0.6);
+  border-radius: 4px;
+  background: #0a141c;
+  display: grid;
+  gap: 1.4cqw;
+}
+
+.cr-keypad-display {
+  display: block;
+  padding: 1cqw;
+  background: #050a0e;
+  border: 1px solid rgba(130, 151, 165, 0.4);
+  color: var(--orange);
+  font: 500 max(18px, 3.4cqw)/1.3 var(--font-mono);
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.cr-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1cqw;
+}
+
+.cr-keypad-grid button {
+  min-height: 36px;
+  aspect-ratio: 3 / 2;
+  border: 1px solid rgba(130, 151, 165, 0.5);
+  border-radius: 3px;
+  background: #13232f;
+  color: var(--offwhite);
+  font: 500 max(14px, 2.4cqw)/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.cr-keypad-grid button:hover {
+  border-color: var(--orange);
+}
+
+.cr-keypad-grid button:active {
+  background: #1e3546;
+}
+
+.cr-shake {
+  animation: cr-shake 0.32s;
+}
+
+@keyframes cr-shake {
+  25% { translate: calc(-50% - 6px) -50%; }
+  75% { translate: calc(-50% + 6px) -50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-shake {
+    animation: none;
+  }
+}
+

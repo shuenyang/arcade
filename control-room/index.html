@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Control Room (prototype)</title>
+    <meta name="description" content="A point-and-click escape room on a tumbling space station. Escape by doing the work of a control systems engineer. Work in progress." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cg%20fill='none'%20stroke='%23E77B42'%20stroke-width='2'%3E%3Ccircle%20cx='24'%20cy='24'%20r='16'/%3E%3Cpath%20d='M24%204v10M24%2034v10M4%2024h10M34%2024h10'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../common/style.css?v=20261229" />
+    <link rel="stylesheet" href="style.css?v=20261229" />
+  </head>
+  <body class="game">
+    <main class="cr-page">
+      <a class="cr-exit" href="../">← Arcade</a>
+      <section class="cr-window" id="window" aria-label="Control Room">
+        <header class="cr-titlebar">
+          <h1>Control Room <span class="cr-wip">prototype</span></h1>
+          <div class="cr-actions">
+            <button type="button" id="help-btn" class="cr-bar-btn" aria-expanded="false" aria-controls="help" title="Help (H)">?</button>
+            <button type="button" id="restart" class="cr-bar-btn cr-restart">Restart</button>
+            <button type="button" id="fullscreen" class="cr-bar-btn" aria-pressed="false" title="Full screen (F)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cr-fs-enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path class="cr-fs-exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg>
+              <span class="cr-sr">Full screen</span>
+            </button>
+          </div>
+        </header>
+        <div class="cr-body">
+          <div class="cr-stage">
+            <div id="scene" class="cr-scene" aria-label="Game scene"></div>
+          </div>
+          <aside class="cr-panel" aria-label="Status and inventory">
+            <p class="cr-panel-label">Log</p>
+            <p id="message" class="cr-message" role="status" aria-live="polite">You wake in your sleep pod. Something is wrong.</p>
+            <p class="cr-panel-label">Inventory</p>
+            <div id="inventory" class="cr-inventory" role="toolbar" aria-label="Inventory"></div>
+            <p class="cr-panel-hint">Press <kbd>H</kbd> for help, <kbd>F</kbd> for full screen.</p>
+          </aside>
+        </div>
+        <div class="cr-help" id="help" role="dialog" aria-modal="false" aria-labelledby="help-title" hidden>
+          <div class="cr-help-card">
+            <h2 id="help-title">How to play</h2>
+            <ul>
+              <li>Click objects to look closer. <kbd>Esc</kbd> or the back button steps back from a close-up.</li>
+              <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> (or the arrows on screen) turn 90°.</li>
+              <li><kbd>R</kbd> rolls the view clockwise, <kbd>Shift</kbd>+<kbd>R</kbd> the other way. No gravity here: every surface can be a wall.</li>
+              <li>Select an item in the inventory, then click where to use it.</li>
+              <li><kbd>F</kbd> toggles full screen. <kbd>H</kbd> opens and closes this help.</li>
+            </ul>
+            <button type="button" id="help-close" class="cr-bar-btn">Back to the game</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

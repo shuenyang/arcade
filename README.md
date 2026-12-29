@@ -82,6 +82,7 @@ orbital-rendezvous/   physics.js, game.js, index.html
 rw-detumble/          physics.js, scene.js (shared satellite renderer), game.js, index.html
 rw-tracking/          physics.js, game.js, index.html
 coriolis/             physics.js, levels.js, game.js, index.html (no MATLAB original)
+control-room/         point-and-click escape room, work in progress (see control-room/README.md)
 matlab/               original entries + log_trajectory_*.m
 test/                 compare.test.mjs, sanity.test.mjs, coriolis.test.mjs, fixtures/
 ```
