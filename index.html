@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>One-Button Space Arcade</title>
+    <title>Space Arcade</title>
     <meta
       name="description"
-      content="Space minigames played with a single button and built on real flight dynamics, inspired by the MATLAB One-Button Game Mini Hack. Lunar lander, orbital rendezvous, reaction-wheel attitude control and the Coriolis effect, with more to come."
+      content="Space minigames played with a single button and built on real flight dynamics, inspired by the MATLAB One-Button Game Mini Hack. Lunar lander, orbital rendezvous, reaction-wheel attitude control and the Coriolis effect. A control systems escape room is coming soon."
     />
-    <meta property="og:title" content="One-Button Space Arcade" />
+    <meta property="og:title" content="Space Arcade" />
     <meta
       property="og:description"
       content="Space minigames with real flight dynamics, one button each. Started with a MATLAB contest; more on the way."
@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="common/style.css?v=20261215" />
+    <link rel="stylesheet" href="common/style.css?v=20261230" />
   </head>
   <body>
     <header class="brand-bar">
@@ -34,91 +34,139 @@
         <span class="section">Arcade</span>
       </div>
     </header>
-    <main class="gallery">
-      <header>
-        <h1>One-Button Space Arcade</h1>
-        <p>
-          Small space minigames, one button each, built on real flight dynamics. The idea came from the MathWorks
-          <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries">One-Button Game Mini Hack</a> (November 2026): writing four entries in MATLAB showed me how much spacecraft
-          GNC fits into a single button. There's more coming up. Enjoy!
-        </p>
-      </header>
+    <div class="gallery">
+      <aside class="side">
+        <h1>Space Arcade</h1>
+        <nav aria-label="Ways to play">
+          <ul class="menu">
+            <li>
+              <a href="#quick" aria-current="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                <span><span class="menu-title">Quick plays</span><span class="menu-meta">one button · 2 min each</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#escape-room">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /></svg>
+                <span><span class="menu-title">Control Systems Escape Room</span><span class="menu-meta">mission · point &amp; click · 1 h</span></span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
 
-      <div class="sort" role="group" aria-label="Sort games">
-        <span class="sort-label">Sort</span>
-        <button type="button" data-sort="oldest" aria-pressed="true">Oldest first</button>
-        <button type="button" data-sort="newest" aria-pressed="false">Newest first</button>
-        <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
-      </div>
+      <main class="content">
+        <section id="quick" class="quick" aria-labelledby="quick-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Quick plays</p>
+              <h2 id="quick-title">One button each</h2>
+              <p>
+                Small minigames on real flight dynamics. They started as entries to the MathWorks
+                <a href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries">One-Button Game Mini Hack</a> (November 2026).
+              </p>
+            </div>
+            <div class="sort" role="group" aria-label="Sort quick plays">
+              <span class="sort-label">Sort</span>
+              <button type="button" data-sort="oldest" aria-pressed="true">Oldest first</button>
+              <button type="button" data-sort="newest" aria-pressed="false">Newest first</button>
+              <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+            </div>
+          </div>
 
-      <section class="cards">
-        <article class="card" data-order="1">
-          <a class="card-media" href="lunar-lander/" tabindex="-1" aria-hidden="true"><img src="lunar-lander/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
-          <h2>Lunar Lander – Tap to Burn</h2>
-          <p>1-D powered descent: lunar gravity, rocket-equation mass loss and engine spool lag. Land below 3 m/s with fuel to spare.</p>
-          <p class="controls"><strong>Controls:</strong> Space / click / tap toggles the engine on and off.</p>
-          <p class="card-actions">
-            <a class="play" href="lunar-lander/">Play</a>
-            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16442">MATLAB entry →</a>
+          <div class="cards">
+            <article class="card" data-order="1">
+              <a class="card-media" href="lunar-lander/" tabindex="-1" aria-hidden="true"><img src="lunar-lander/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
+              <h3>Lunar Lander – Tap to Burn</h3>
+              <p>1-D powered descent: lunar gravity, rocket-equation mass loss and engine spool lag. Land below 3 m/s with fuel to spare.</p>
+              <p class="controls"><strong>Controls:</strong> Space / click / tap toggles the engine on and off.</p>
+              <p class="card-actions">
+                <a class="play" href="lunar-lander/">Play</a>
+                <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16442">MATLAB entry →</a>
+              </p>
+            </article>
+
+            <article class="card" data-order="2">
+              <a class="card-media" href="orbital-rendezvous/" tabindex="-1" aria-hidden="true"><img src="orbital-rendezvous/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
+              <h3>Orbital Rendezvous</h3>
+              <p>Two-body orbital phasing with a 600 m/s budget. Slow down to catch up, then match the station's orbit.</p>
+              <p class="controls"><strong>Controls:</strong> Space / click / tap starts a burn, tap again to cut. Burns alternate retro and prograde.</p>
+              <p class="card-actions">
+                <a class="play" href="orbital-rendezvous/">Play</a>
+                <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16554">MATLAB entry →</a>
+              </p>
+            </article>
+
+            <article class="card" data-order="3">
+              <a class="card-media" href="rw-detumble/" tabindex="-1" aria-hidden="true"><img src="rw-detumble/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
+              <h3>Single-Wheel Detumble</h3>
+              <p>One reaction wheel, conserved angular momentum and a delayed, noisy gyro. Stop the tumble before the wheel saturates.</p>
+              <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /></svg>In the escape room: detumble</p>
+            <p class="controls"><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
+              <p class="card-actions">
+                <a class="play" href="rw-detumble/">Play</a>
+                <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16644">MATLAB entry →</a>
+              </p>
+            </article>
+
+            <article class="card" data-order="4">
+              <a class="card-media" href="rw-tracking/" tabindex="-1" aria-hidden="true"><img src="rw-tracking/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
+              <h3>Single-Wheel Target Tracking</h3>
+              <p>Slew the satellite onto a ground station passing below and hold within 3° for 3 s.</p>
+              <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /></svg>In the escape room: pointing</p>
+            <p class="controls"><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
+              <p class="card-actions">
+                <a class="play" href="rw-tracking/">Play</a>
+                <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16677">MATLAB entry →</a>
+              </p>
+            </article>
+
+            <article class="card" data-order="5">
+              <a class="card-media" href="coriolis/" tabindex="-1" aria-hidden="true"><img src="coriolis/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
+              <h3>Coriolis Catch</h3>
+              <p>Play catch on a spinning space station, then fire across a spinning Earth. The crew's view and the outside view side by side: the ball only curves in one of them.</p>
+              <p class="controls"><strong>Controls:</strong> The aim sweeps by itself. Space / click / tap: hold to wind up, release to throw.</p>
+              <p class="card-actions">
+                <a class="play" href="coriolis/">Play</a>
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="escape-room" class="escape" aria-label="Control Systems Escape Room: coming soon">
+          <!-- blurred behind the tape: the game is still being built -->
+          <div class="escape-body" aria-hidden="true">
+            <div class="escape-shots">
+              <img class="escape-hero" src="img/escape-room/sleep-bay.webp" alt="" width="800" height="800" loading="lazy" />
+              <img src="img/escape-room/central-node.webp" alt="" width="400" height="400" loading="lazy" />
+              <img src="img/escape-room/lab.webp" alt="" width="400" height="400" loading="lazy" />
+              <img src="img/escape-room/control-room.webp" alt="" width="400" height="400" loading="lazy" />
+            </div>
+            <div class="escape-text">
+              <p class="eyebrow">Mission <span class="badge">Prototype</span></p>
+              <h2>Control Systems Escape Room</h2>
+              <p>You wake alone on a tumbling ship, two light-years from home. A cosmic ray corrupted the attitude controller. Rebuild it the way an engineer would, room by room, and get the ship back on course.</p>
+              <p class="escape-meta">8 rooms · about 1 hour · point &amp; click · progress saves</p>
+              <span class="play">Play the prototype</span>
+            </div>
+          </div>
+          <div class="tape tape-a"><p>Coming soon · Coming soon · Coming soon · Coming soon · Coming soon · Coming soon · Coming soon · Coming soon</p></div>
+          <div class="tape tape-b" aria-hidden="true"><p>Coming soon · Coming soon · Coming soon · Coming soon · Coming soon · Coming soon · Coming soon · Coming soon</p></div>
+        </section>
+
+        <footer>
+          <p>
+            <a href="https://shuenyang.github.io/">shuenyang.github.io</a> ·
+            <a href="https://github.com/shuenyang/arcade">Source on GitHub</a>
           </p>
-        </article>
-
-        <article class="card" data-order="2">
-          <a class="card-media" href="orbital-rendezvous/" tabindex="-1" aria-hidden="true"><img src="orbital-rendezvous/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
-          <h2>Orbital Rendezvous</h2>
-          <p>Two-body orbital phasing with a 600 m/s budget. Slow down to catch up, then match the station's orbit.</p>
-          <p class="controls"><strong>Controls:</strong> Space / click / tap starts a burn, tap again to cut. Burns alternate retro and prograde.</p>
-          <p class="card-actions">
-            <a class="play" href="orbital-rendezvous/">Play</a>
-            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16554">MATLAB entry →</a>
-          </p>
-        </article>
-
-        <article class="card" data-order="3">
-          <a class="card-media" href="rw-detumble/" tabindex="-1" aria-hidden="true"><img src="rw-detumble/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
-          <h2>Single-Wheel Detumble</h2>
-          <p>One reaction wheel, conserved angular momentum and a delayed, noisy gyro. Stop the tumble before the wheel saturates.</p>
-          <p class="controls"><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
-          <p class="card-actions">
-            <a class="play" href="rw-detumble/">Play</a>
-            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16644">MATLAB entry →</a>
-          </p>
-        </article>
-
-        <article class="card" data-order="4">
-          <a class="card-media" href="rw-tracking/" tabindex="-1" aria-hidden="true"><img src="rw-tracking/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
-          <h2>Single-Wheel Target Tracking</h2>
-          <p>Slew the satellite onto a ground station passing below and hold within 3° for 3 s.</p>
-          <p class="controls"><strong>Controls:</strong> Space / click / tap: hold to spin the wheel. Each hold reverses direction.</p>
-          <p class="card-actions">
-            <a class="play" href="rw-tracking/">Play</a>
-            <a class="matlab" href="https://www.mathworks.com/matlabcentral/communitycontests/contests/10/entries/16677">MATLAB entry →</a>
-          </p>
-        </article>
-
-        <article class="card" data-order="5">
-          <a class="card-media" href="coriolis/" tabindex="-1" aria-hidden="true"><img src="coriolis/og.png" alt="" width="1200" height="630" loading="lazy" /></a>
-          <h2>Coriolis Catch</h2>
-          <p>Play catch on a spinning space station, then fire across a spinning Earth. The crew's view and the outside view side by side: the ball only curves in one of them.</p>
-          <p class="controls"><strong>Controls:</strong> The aim sweeps by itself. Space / click / tap: hold to wind up, release to throw.</p>
-          <p class="card-actions">
-            <a class="play" href="coriolis/">Play</a>
-          </p>
-        </article>
-      </section>
-
-      <footer>
-        <p>
-          <a href="https://shuenyang.github.io/">shuenyang.github.io</a> ·
-          <a href="https://github.com/shuenyang/arcade">Source on GitHub</a>
-        </p>
-      </footer>
-    </main>
+        </footer>
+      </main>
+    </div>
     <script>
       (() => {
         const cards = document.querySelector('.cards');
         const buttons = document.querySelectorAll('.sort button');
-        const title = (c) => c.querySelector('h2').textContent;
+        const title = (c) => c.querySelector('h3').textContent;
         const order = {
           oldest: (a, b) => a.dataset.order - b.dataset.order,
           newest: (a, b) => b.dataset.order - a.dataset.order,

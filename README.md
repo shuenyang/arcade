@@ -75,7 +75,8 @@ release within the same frame stops the motor instead of latching it on.
 ## Layout
 
 ```
-index.html            gallery
+index.html            gallery: one-button games, escape room teaser (coming soon)
+img/escape-room/      blurred teaser images for the gallery
 common/               loop, one-button input, HiDPI canvas, text, storage, RNGs, MATLAB helpers
 lunar-lander/         physics.js, game.js, index.html
 orbital-rendezvous/   physics.js, game.js, index.html
